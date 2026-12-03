@@ -3,55 +3,43 @@
 <head>
   <meta charset=”UTF-8” />
   <meta name=”viewport” content=”width=device-width, initial-scale=1.0” />
-  <title>Iglesia Morava — Himnario, Liturgia y Biblia</title>
+  <title>Iglesia Morava — Himnario, Liturgias y Biblia</title>
   <style>
     :root {
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --surface-alt: #eef1f5;
-      --text: #1c222b;
-      --text-muted: #5b6675;
-      --primary: #7a1c1c;
-      --primary-hover: #5c1313;
-      --accent: #c59b27;
-      --border: #dce1e8;
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
-      --font-scale: 1rem;
-      --app-brightness: 1;
+      --bg-color: #f4f6f9;
+      --surface-color: #ffffff;
+      --text-color: #1e293b;
+      --muted-color: #64748b;
+      --primary-color: #7c2d12;
+      --accent-color: #b45309;
+      --border-color: #e2e8f0;
+      --font-scale: 1;
+      --ambient-bg: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
     }
 
-    Body.dark {
-      --bg: #12151a;
-      --surface: #1b2028;
-      --surface-alt: #252c37;
-      --text: #eef2f6;
-      --text-muted: #9aa5b4;
-      --primary: #c94a4a;
-      --primary-hover: #e05c5c;
-      --accent: #e0b84c;
-      --border: #2e3744;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    Body.dark-mode {
+      --bg-color: #0f172a;
+      --surface-color: #1e293b;
+      --text-color: #f1f5f9;
+      --muted-color: #94a3b8;
+      --primary-color: #f59e0b;
+      --accent-color: #fbbf24;
+      --border-color: #334155;
     }
 
-    /* Temas estacionales automáticos */
-    Body.season-christmas {
-      --primary: #14532d;
-      --primary-hover: #166534;
-      --accent: #b91c1c;
+    /* Temas de temporada automáticos */
+    Body.season-advent {
+      --primary-color: #6b21a8;
+      --accent-color: #d97706;
+      --ambient-bg: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #78350f 100%);
     }
-    Body.dark.season-christmas {
-      --primary: #22c55e;
-      --accent: #f87171;
-    }
-
     Body.season-easter {
-      --primary: #581c87;
-      --primary-hover: #6b21a8;
-      --accent: #d97706;
+      --primary-color: #92400e;
+      --accent-color: #eab308;
+      --ambient-bg: linear-gradient(135deg, #fef9c3 0%, #fde047 50%, #fed7aa 100%);
     }
-    Body.dark.season-easter {
-      --primary: #c084fc;
-      --accent: #fbbf24;
+    Body.season-ordinary {
+      --ambient-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     }
 
 •	{
@@ -61,626 +49,785 @@
     }
 
     Body {
-      Font-family: system-ui, -apple-system, “Segoe UI”, Roboto, sans-serif;
-      Background: var(--bg);
-      Color: var(--text);
-      Font-size: var(--font-scale);
+      Font-family: system-ui, -apple-system, BlinkMacSystemFont, “Segoe UI”, Roboto, sans-serif;
+      Background-color: var(--bg-color);
+      Color: var(--text-color);
+      Font-size: calc(16px * var(--font-scale));
       Line-height: 1.6;
-      Filter: brightness(var(--app-brightness));
-      Transition: background 0.25s, color 0.25s;
-      Min-height: 100vh;
+      Transition: background-color 0.3s, color 0.3s;
+      Padding-bottom: 80px;
     }
 
-    /* Decoración estacional sutil en cabecera */
-    .season-banner {
-      Background: linear-gradient(90deg, var(--primary), var(--accent));
-      Color: #fff;
-      Text-align: center;
-      Font-size: 0.85rem;
-      Padding: 6px 12px;
-      Font-weight: 600;
-      Display: none;
-    }
-    .season-banner.active {
-      Display: block;
+    /* Capa de brillo adaptable */
+    #brightness-overlay {
+      Position: fixed;
+      Inset: 0;
+      Background-color: #000;
+      Opacity: 0;
+      Pointer-events: none;
+      z-index: 9999;
+      transition: opacity 0.15s ease;
     }
 
     Header {
-      Background: var(--surface);
-      Border-bottom: 1px solid var(--border);
-      Padding: 12px 18px;
-      Position: sticky;
-      Top: 0;
-      z-index: 50;
-      box-shadow: var(--shadow);
-    }
-
-    .header-inner {
-      Max-width: 1080px;
-      Margin: 0 auto;
+      Background-color: var(--surface-color);
+      Border-bottom: 1px solid var(--border-color);
+      Padding: 0.85rem 1.2rem;
       Display: flex;
-      Flex-wrap: wrap;
       Align-items: center;
       Justify-content: space-between;
-      Gap: 12px;
+      Position: sticky;
+      Top: 0;
+      z-index: 100;
     }
 
     .brand {
       Display: flex;
       Align-items: center;
-      Gap: 12px;
+      Gap: 0.75rem;
     }
 
     .brand img {
-      Width: 46px;
-      Height: 46px;
+      Width: 40px;
+      Height: 40px;
       Border-radius: 50%;
       Object-fit: cover;
-      Border: 2px solid var(--accent);
+      Border: 2px solid var(--primary-color);
     }
 
     .brand h1 {
-      Font-size: 1.15rem;
-      Line-height: 1.2;
-      Color: var(--primary);
+      Font-size: 1.1rem;
+      Color: var(--primary-color);
     }
 
-    .brand span {
-      Font-size: 0.82rem;
-      Color: var(--text-muted);
-      Display: block;
-    }
-
-    .top-actions {
+    .header-actions {
       Display: flex;
-      Gap: 8px;
+      Gap: 0.5rem;
       Align-items: center;
+    }
+
+    Button, select, input {
+      Font-family: inherit;
+      Font-size: 0.95rem;
     }
 
     .btn {
-      Background: var(--primary);
+      Background-color: var(--primary-color);
       Color: #fff;
       Border: none;
-      Padding: 8px 14px;
+      Padding: 0.5rem 0.9rem;
       Border-radius: 8px;
       Cursor: pointer;
-      Font-size: 0.9rem;
       Font-weight: 600;
-      Transition: 0.2s;
-      Display: inline-flex;
-      Align-items: center;
-      Gap: 6px;
-      Text-decoration: none;
+      Transition: opacity 0.2s;
+    }
+
+    Body.dark-mode .btn {
+      Color: #0f172a;
     }
 
     .btn:hover {
-      Background: var(--primary-hover);
+      Opacity: 0.9;
     }
 
     .btn-outline {
-      Background: var(--surface-alt);
-      Color: var(--text);
-      Border: 1px solid var(--border);
+      Background-color: transparent;
+      Color: var(--primary-color);
+      Border: 1px solid var(--primary-color);
     }
 
-    .btn-outline:hover {
-      Border-color: var(--primary);
-    }
-
-    .btn-sm {
-      Padding: 5px 10px;
-      Font-size: 0.82rem;
-    }
-
-    Nav.tabs {
-      Max-width: 1080px;
-      Margin: 14px auto 0;
-      Display: flex;
-      Gap: 8px;
-      Overflow-x: auto;
-      Padding-bottom: 4px;
-    }
-
-    .tab-btn {
-      Background: var(--surface-alt);
-      Color: var(--text);
-      Border: 1px solid var(--border);
-      Padding: 9px 16px;
+    .season-badge {
+      Font-size: 0.78rem;
+      Padding: 0.2rem 0.6rem;
       Border-radius: 999px;
-      Font-weight: 600;
-      Cursor: pointer;
-      White-space: nowrap;
-      Font-size: 0.9rem;
-    }
-
-    .tab-btn.active {
-      Background: var(--primary);
+      Background-color: var(--primary-color);
       Color: #fff;
-      Border-color: var(--primary);
+      Display: inline-block;
+    }
+    Body.dark-mode .season-badge {
+      Color: #0f172a;
     }
 
     Main {
-      Max-width: 1080px;
-      Margin: 18px auto 40px;
-      Padding: 0 16px;
+      Max-width: 960px;
+      Margin: 1.2rem auto;
+      Padding: 0 1rem;
     }
 
     .section {
       Display: none;
     }
-
     .section.active {
       Display: block;
     }
 
     .card {
-      Background: var(--surface);
-      Border: 1px solid var(--border);
-      Border-radius: 14px;
-      Padding: 18px;
-      Margin-bottom: 18px;
-      Box-shadow: var(--shadow);
+      Background-color: var(--surface-color);
+      Border: 1px solid var(--border-color);
+      Border-radius: 12px;
+      Padding: 1.25rem;
+      Margin-bottom: 1rem;
+      Box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
-    .card h2 {
-      Font-size: 1.2rem;
-      Margin-bottom: 10px;
-      Color: var(--primary);
+    .card h2, .card h3 {
+      Color: var(--primary-color);
+      Margin-bottom: 0.6rem;
     }
 
-    /* Saludo y Versículo del Día */
-    .daily-hero {
-      Background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
-      Border-left: 5px solid var(--accent);
+    .grid-2 {
+      Display: grid;
+      Grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      Gap: 1rem;
     }
 
-    .greeting-row {
+    .controls-row {
       Display: flex;
       Flex-wrap: wrap;
-      Justify-content: space-between;
-      Align-items: center;
-      Gap: 10px;
-      Margin-bottom: 12px;
+      Gap: 0.6rem;
+      Margin-bottom: 1rem;
     }
 
-    .greeting-title {
-      Font-size: 1.25rem;
-      Font-weight: 700;
-    }
-
-    .verse-box {
-      Background: var(--surface);
-      Border: 1px solid var(--border);
-      Border-radius: 10px;
-      Padding: 14px;
-    }
-
-    .verse-quote {
-      Font-style: italic;
-      Font-size: 1.05em;
-      Margin-bottom: 8px;
-    }
-
-    .verse-ref {
-      Font-weight: 700;
-      Color: var(--primary);
-      Font-size: 0.9em;
-    }
-
-    /* Controles de Biblia */
-    .controls-grid {
-      Display: grid;
-      Grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      Gap: 10px;
-      Margin-bottom: 14px;
-    }
-
-    Label.field {
-      Display: flex;
-      Flex-direction: column;
-      Gap: 4px;
-      Font-size: 0.85rem;
-      Font-weight: 600;
-      Color: var(--text-muted);
-    }
-
-    Select, input[type=”text”], input[type=”range”] {
-      Padding: 9px 11px;
+    .controls-row select, .controls-row input {
+      Padding: 0.55rem 0.75rem;
       Border-radius: 8px;
-      Border: 1px solid var(--border);
-      Background: var(--surface-alt);
-      Color: var(--text);
-      Font-size: 0.95rem;
-    }
-
-    .verses-list {
-      Display: flex;
-      Flex-direction: column;
-      Gap: 8px;
-      Margin-top: 12px;
+      Border: 1px solid var(--border-color);
+      Background-color: var(--surface-color);
+      Color: var(--text-color);
+      Flex: 1;
+      Min-width: 150px;
     }
 
     .verse-item {
-      Padding: 10px 12px;
-      Border-radius: 8px;
-      Background: var(--surface-alt);
+      Padding: 0.6rem 0.5rem;
+      Border-bottom: 1px solid var(--border-color);
       Display: flex;
       Justify-content: space-between;
       Align-items: flex-start;
-      Gap: 10px;
+      Gap: 0.75rem;
     }
 
     .verse-num {
       Font-weight: 700;
-      Color: var(--primary);
-      Margin-right: 6px;
+      Color: var(--primary-color);
+      Margin-right: 0.35rem;
     }
 
     .fav-btn {
-      Background: transparent;
+      Background: none;
       Border: none;
-      Cursor: pointer;
       Font-size: 1.2rem;
-      Color: var(--text-muted);
-      Padding: 2px 6px;
+      Cursor: pointer;
+      Color: var(--muted-color);
     }
-
     .fav-btn.saved {
-      Color: var(--accent);
+      Color: #eab308;
     }
 
-    /* Himnario y Liturgias */
-    .pdf-grid {
-      Display: grid;
-      Grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      Gap: 12px;
-      Margin-bottom: 14px;
+    Iframe.pdf-viewer {
+      Width: 100%;
+      Height: 70vh;
+      Border: 1px solid var(--border-color);
+      Border-radius: 8px;
+      Margin-top: 0.75rem;
     }
 
-    .pdf-card {
-      Border: 1px solid var(--border);
-      Border-radius: 10px;
-      Padding: 14px;
-      Background: var(--surface-alt);
+    /* Barra de navegación inferior */
+    Nav.bottom-nav {
+      Position: fixed;
+      Bottom: 0;
+      Left: 0;
+      Right: 0;
+      Background-color: var(--surface-color);
+      Border-top: 1px solid var(--border-color);
+      Display: flex;
+      Justify-content: space-around;
+      Padding: 0.5rem 0;
+      z-index: 100;
+    }
+
+    Nav.bottom-nav button {
+      Background: none;
+      Border: none;
+      Color: var(--muted-color);
       Display: flex;
       Flex-direction: column;
-      Justify-content: space-between;
-      Gap: 10px;
-    }
-
-    .pdf-viewer-wrap {
-      Width: 100%;
-      Height: 72vh;
-      Border: 1px solid var(--border);
-      Border-radius: 10px;
-      Overflow: hidden;
-      Background: #222;
-      Display: none;
-    }
-
-    .pdf-viewer-wrap.active {
-      Display: block;
-    }
-
-    .pdf-viewer-wrap iframe {
-      Width: 100%;
-      Height: 100%;
-      Border: none;
-    }
-
-    /* Ajustes */
-    .setting-row {
-      Display: flex;
-      Flex-wrap: wrap;
-      Justify-content: space-between;
       Align-items: center;
-      Padding: 12px 0;
-      Border-bottom: 1px solid var(--border);
-      Gap: 12px;
+      Font-size: 0.8rem;
+      Cursor: pointer;
+      Padding: 0.25rem 0.5rem;
     }
 
-    .setting-row:last-child {
-      Border-bottom: none;
+    Nav.bottom-nav button.active {
+      Color: var(--primary-color);
+      Font-weight: 700;
     }
 
     /* Pantalla Ambiental / Reposo */
-    #ambientOverlay {
+    #ambient-screen {
       Position: fixed;
       Inset: 0;
-      z-index: 999;
-      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
-      color: #fff;
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 28px;
-      cursor: pointer;
+      Background: var(--ambient-bg);
+      Color: #ffffff;
+      Display: none;
+      Flex-direction: column;
+      Justify-content: center;
+      Align-items: center;
+      Text-align: center;
+      Padding: 2rem;
+      z-index: 5000;
     }
-
-    #ambientOverlay.active {
+    Body.season-easter #ambient-screen {
+      Color: #1e293b;
+    }
+    #ambient-screen.active {
       Display: flex;
     }
-
-    #ambientOverlay.season-christmas {
-      Background: radial-gradient(circle at center, #14532d 0%, #052e16 70%, #450a0a 100%);
-    }
-
-    #ambientOverlay.season-easter {
-      Background: radial-gradient(circle at center, #581c87 0%, #1e1b4b 75%, #78350f 100%);
-    }
-
-    .ambient-décor {
+    #ambient-décor {
       Font-size: 3rem;
-      Margin-bottom: 14px;
+      Margin-bottom: 1rem;
     }
-
-    .ambient-verse {
-      Max-width: 680px;
-      Font-size: 1.5rem;
+    #ambient-verse {
+      Max-width: 650px;
+      Font-size: 1.45rem;
       Font-style: italic;
-      Margin-bottom: 12px;
+      Margin-bottom: 0.75rem;
     }
-
-    .ambient-ref {
-      Font-size: 1.1rem;
-      Color: #fbbf24;
+    #ambient-ref {
       Font-weight: 700;
-      Margin-bottom: 24px;
+      Margin-bottom: 2rem;
     }
 
-    .ambient-hint {
-      Font-size: 0.85rem;
-      Opacity: 0.75;
+    .setting-row {
+      Display: flex;
+      Justify-content: space-between;
+      Align-items: center;
+      Padding: 0.85rem 0;
+      Border-bottom: 1px solid var(--border-color);
+      Gap: 1rem;
     }
   </style>
 </head>
 <body>
-  <div id=”seasonBanner” class=”season-banner”></div>
+  <div id=”brightness-overlay”></div>
 
   <header>
-    <div class=”header-inner”>
-      <div class=”brand”>
-        <img src=”logo-moravian.jpg” alt=”Iglesia Morava” onerror=”this.style.display=’none’” />
-        <div>
-          <h1 data-i18n=”appTitle”>Iglesia Morava</h1>
-          <span data-i18n=”appSubtitle”>Himnario, Liturgias y Sagrada Escritura</span>
-        </div>
-      </div>
-
-      <div class=”top-actions”>
-        <button class=”btn btn-outline btn-sm” id=”langToggle”>EN / ES</button>
-        <button class=”btn btn-outline btn-sm” id=”ambientBtn” data-i18n=”ambientBtn”>Modo Ambiental</button>
+    <div class=”brand”>
+      <img src=”logo-moravian.jpg” alt=”Logo Iglesia Morava” onerror=”this.style.display=’none’” />
+      <div>
+        <h1 id=”app-title”>Iglesia Morava</h1>
+        <span id=”season-label” class=”season-badge”>Tiempo Ordinario</span>
       </div>
     </div>
-
-    <nav class=”tabs”>
-      <button class=”tab-btn active” data-tab=”biblia” data-i18n=”tabBible”>Biblia</button>
-      <button class=”tab-btn” data-tab=”himnario” data-i18n=”tabHymnal”>Himnario</button>
-      <button class=”tab-btn” data-tab=”liturgias” data-i18n=”tabLiturgy”>Liturgias</button>
-      <button class=”tab-btn” data-tab=”favoritos” data-i18n=”tabFavorites”>Favoritos</button>
-      <button class=”tab-btn” data-tab=”ajustes” data-i18n=”tabSettings”>Ajustes</button>
-    </nav>
+    <div class=”header-actions”>
+      <button class=”btn btn-outline” id=”lang-toggle” onclick=”toggleLang()”>EN / ES</button>
+      <button class=”btn” onclick=”openAmbient()” title=”Modo Ambiental”>✦</button>
+    </div>
   </header>
 
   <main>
-    <!—MÓDULO BIBLIA 
-    <section id=”sec-biblia” class=”section active”>
-      <div class=”card daily-hero”>
-        <div class=”greeting-row”>
-          <div class=”greeting-title” id=”greetingText”>¡Buenos días!</div>
-          <button class=”btn btn-outline btn-sm” id=”setNameBtn” data-i18n=”personalizeName”>Personalizar nombre</button>
-        </div>
-        <div class=”verse-box”>
-          <div style=”font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px;” data-i18n=”verseOfDayLabel”>Versículo del día</div>
-          <div class=”verse-quote” id=”dailyVerseText”></div>
-          <div style=”display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;”>
-            <span class=”verse-ref” id=”dailyVerseRef”></span>
-            <button class=”btn btn-sm” id=”copyDailyBtn” data-i18n=”copyBtn”>Copiar</button>
-          </div>
+    <!—SECCIÓN INICIO 
+    <section id=”sec-home” class=”section active”>
+      <div class=”card”>
+        <h2 id=”greeting-text”>¡Bienvenido!</h2>
+        <p id=”date-text” style=”color: var(--muted-color); margin-bottom: 1rem;”></p>
+        <div class=”controls-row”>
+          <input type=”text” id=”user-name-input” placeholder=”Escribe tu nombre para personalizar el saludo…” />
+          <button class=”btn” onclick=”saveUserName()” id=”save-name-btn”>Guardar</button>
         </div>
       </div>
 
       <div class=”card”>
-        <h2 data-i18n=”bibleReaderTitle”>Lectura Bíblica</h2>
-        <div class=”controls-grid”>
-          <label class=”field”>
-            <span data-i18n=”testamentLabel”>Testamento</span>
-            <select id=”testamentSelect”>
-              <option value=”old” data-i18n=”oldTestament”>Antiguo Testamento</option>
-              <option value=”new” data-i18n=”newTestament”>Nuevo Testamento</option>
-            </select>
-          </label>
-
-          <label class=”field”>
-            <span data-i18n=”bookLabel”>Libro</span>
-            <select id=”bookSelect”></select>
-          </label>
-
-          <label class=”field”>
-            <span data-i18n=”chapterLabel”>Capítulo</span>
-            <select id=”chapterSelect”></select>
-          </label>
-
-          <label class=”field”>
-            <span data-i18n=”filterLabel”>Filtrar en capítulo</span>
-            <input type=”text” id=”verseFilterInput” placeholder=”Buscar palabra…” />
-          </label>
+        <h3 id=”votd-title”>Pasaje del Día</h3>
+        <p id=”votd-text” style=”font-size: 1.15em; margin: 0.75rem 0;”></p>
+        <p id=”votd-ref” style=”font-weight: 700; color: var(--primary-color);”></p>
+        <div style=”margin-top: 0.85rem; display: flex; gap: 0.5rem;”>
+          <button class=”btn btn-outline” onclick=”copyDailyVerse()” id=”copy-votd-btn”>Copiar pasaje</button>
+          <button class=”btn btn-outline” onclick=”openAmbient()” id=”ambient-btn”>Pantalla Ambiental</button>
         </div>
+      </div>
 
-        <div id=”bibleStatus” style=”color:var(--text-muted); font-size:0.9rem;”></div>
-        <div id=”versesContainer” class=”verses-list”></div>
+      <div class=”grid-2”>
+        <div class=”card”>
+          <h3 id=”quick-hymn-title”>Himnario y Liturgias</h3>
+          <p id=”quick-hymn-desc”>Accede rápido a las liturgias y los dos tomos del himnario moravo.</p>
+          <button class=”btn” style=”margin-top: 0.75rem;” onclick=”switchTab(‘hymnal’)” id=”go-hymn-btn”>Abrir Himnario</button>
+        </div>
+        <div class=”card”>
+          <h3 id=”quick-bible-title”>Santa Biblia (ES / EN)</h3>
+          <p id=”quick-bible-desc”>Consulta Antiguo y Nuevo Testamento y guarda tus versículos favoritos.</p>
+          <button class=”btn” style=”margin-top: 0.75rem;” onclick=”switchTab(‘bible’)” id=”go-bible-btn”>Leer Biblia</button>
+        </div>
       </div>
     </section>
 
-    <!—MÓDULO HIMNARIO 
-    <section id=”sec-himnario” class=”section”>
+    <!—SECCIÓN HIMNARIO Y LITURGIAS 
+    <section id=”sec-hymnal” class=”section”>
       <div class=”card”>
-        <h2 data-i18n=”hymnalTitle”>Himnario Moravo</h2>
-        <p style=”color:var(--text-muted); margin-bottom:14px;” data-i18n=”hymnalDesc”>
-          Selecciona la primera o segunda parte del himnario para abrirlo en el visor o descargarlo.
+        <h2 id=”hymnal-heading”>Himnario y Liturgias</h2>
+        <p style=”color: var(--muted-color); margin-bottom: 0.75rem;” id=”hymnal-sub”>
+          Selecciona el documento que deseas visualizar o descargar:
         </p>
-
-        <div class=”pdf-grid”>
-          <div class=”pdf-card”>
-            <div>
-              <strong data-i18n=”hymnalPart1”>Himnario — Parte 1</strong>
-              <p style=”font-size:0.85rem; color:var(--text-muted);”>himnario-1.pdf</p>
-            </div>
-            <div style=”display:flex; gap:8px; flex-wrap:wrap;”>
-              <button class=”btn btn-sm” onclick=”openPdf(‘himnario-1.pdf’, ‘hymnalViewer’)” data-i18n=”viewHere”>Abrir aquí</button>
-              <a class=”btn btn-outline btn-sm” href=”himnario-1.pdf” target=”_blank” data-i18n=”openExternal”>Pestaña nueva</a>
-            </div>
-          </div>
-
-          <div class=”pdf-card”>
-            <div>
-              <strong data-i18n=”hymnalPart2”>Himnario — Parte 2</strong>
-              <p style=”font-size:0.85rem; color:var(--text-muted);”>himnario-2.pdf</p>
-            </div>
-            <div style=”display:flex; gap:8px; flex-wrap:wrap;”>
-              <button class=”btn btn-sm” onclick=”openPdf(‘himnario-2.pdf’, ‘hymnalViewer’)” data-i18n=”viewHere”>Abrir aquí</button>
-              <a class=”btn btn-outline btn-sm” href=”himnario-2.pdf” target=”_blank” data-i18n=”openExternal”>Pestaña nueva</a>
-            </div>
-          </div>
+        <div class=”controls-row”>
+          <button class=”btn” onclick=”loadPdf(‘liturgias.pdf’, ‘Liturgias’)”>Liturgias</button>
+          <button class=”btn” onclick=”loadPdf(‘himnario-1.pdf’, ‘Himnario — Parte 1’)”>Himnario 1</button>
+          <button class=”btn” onclick=”loadPdf(‘himnario-2.pdf’, ‘Himnario — Parte 2’)”>Himnario 2</button>
         </div>
-
-        <div id=”hymnalViewer” class=”pdf-viewer-wrap”>
-          <iframe src=””></iframe>
+        <div style=”display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;”>
+          <strong id=”current-pdf-title”>Liturgias</strong>
+          <a id=”pdf-download-link” href=”liturgias.pdf” target=”_blank” class=”btn btn-outline”>Abrir en pestaña nueva</a>
         </div>
+        <iframe id=”pdf-frame” class=”pdf-viewer” src=”liturgias.pdf” title=”Visor PDF”></iframe>
       </div>
     </section>
 
-    <!—MÓDULO LITURGIAS 
-    <section id=”sec-liturgias” class=”section”>
+    <!—SECCIÓN BIBLIA 
+    <section id=”sec-bible” class=”section”>
       <div class=”card”>
-        <h2 data-i18n=”liturgyTitle”>Liturgias de la Iglesia Morava</h2>
-        <div class=”pdf-card” style=”margin-bottom:14px;”>
-          <div>
-            <strong data-i18n=”liturgyDoc”>Documento de Liturgias</strong>
-            <p style=”font-size:0.85rem; color:var(--text-muted);”>liturgias.pdf</p>
-          </div>
-          <div style=”display:flex; gap:8px; flex-wrap:wrap;”>
-            <button class=”btn btn-sm” onclick=”openPdf(‘liturgias.pdf’, ‘liturgyViewer’)” data-i18n=”viewHere”>Abrir aquí</button>
-            <a class=”btn btn-outline btn-sm” href=”liturgias.pdf” target=”_blank” data-i18n=”openExternal”>Pestaña nueva</a>
-          </div>
+        <h2 id=”bible-heading”>Biblia (Español / English)</h2>
+        <div class=”controls-row”>
+          <select id=”testament-select” onchange=”populateBooks()”>
+            <option value=”old”>Antiguo Testamento / Old Testament</option>
+            <option value=”new”>Nuevo Testamento / New Testament</option>
+          </select>
+          <select id=”book-select” onchange=”loadBookData()”></select>
+          <select id=”chapter-select” onchange=”renderChapter()”></select>
         </div>
+        <div class=”controls-row”>
+          <input type=”text” id=”bible-search” placeholder=”Filtrar versículos en este capítulo…” oninput=”renderChapter()” />
+          <button class=”btn btn-outline” onclick=”toggleFavoritesView()” id=”toggle-fav-btn”>★ Ver Favoritos</button>
+        </div>
+      </div>
 
-        <div id=”liturgyViewer” class=”pdf-viewer-wrap”>
-          <iframe src=””></iframe>
-        </div>
+      <div id=”bible-reader” class=”card”>
+        <h3 id=”chapter-heading”>Selecciona un libro</h3>
+        <div id=”verses-container”></div>
+      </div>
+
+      <div id=”favorites-panel” class=”card” style=”display: none;”>
+        <h3 id=”fav-heading”>Versículos Favoritos</h3>
+        <div id=”favorites-container”></div>
       </div>
     </section>
 
-    <!—MÓDULO FAVORITOS 
-    <section id=”sec-favoritos” class=”section”>
+    <!—SECCIÓN AJUSTES 
+    <section id=”sec-settings” class=”section”>
       <div class=”card”>
-        <h2 data-i18n=”favoritesTitle”>Versículos Favoritos</h2>
-        <p id=”favEmptyMsg” style=”color:var(--text-muted);” data-i18n=”favoritesEmpty”>
-          Aún no has guardado versículos favoritos. Toca la estrella junto a cualquier versículo para guardarlo aquí.
-        </p>
-        <div id=”favoritesContainer” class=”verses-list”></div>
-      </div>
-    </section>
-
-    <!—MÓDULO AJUSTES 
-    <section id=”sec-ajustes” class=”section”>
-      <div class=”card”>
-        <h2 data-i18n=”settingsTitle”>Ajustes de Lectura y Ambiente</h2>
+        <h2 id=”settings-heading”>Ajustes de la Aplicación</h2>
 
         <div class=”setting-row”>
           <div>
-            <strong data-i18n=”themeSetting”>Tema / Fondo</strong>
-            <div style=”font-size:0.85rem; color:var(--text-muted);” data-i18n=”themeDesc”>Alterna entre fondo claro para el día y oscuro para la noche.</div>
+            <strong id=”set-theme-label”>Tema / Fondo</strong>
+            <p style=”font-size: 0.85em; color: var(--muted-color);”>Alterna entre fondo claro y oscuro.</p>
           </div>
-          <button class=”btn btn-outline” id=”themeToggleBtn”>Claro / Oscuro</button>
+          <button class=”btn” onclick=”toggleDarkMode()” id=”dark-mode-btn”>Modo Oscuro</button>
         </div>
 
         <div class=”setting-row”>
           <div>
-            <strong data-i18n=”brightnessSetting”>Brillo adaptable de la app</strong>
-            <div style=”font-size:0.85rem; color:var(--text-muted);” data-i18n=”brightnessDesc”>Regula la intensidad visual dentro de la aplicación.</div>
+            <strong id=”set-bright-label”>Brillo adaptable (dentro de la app)</strong>
+            <p style=”font-size: 0.85em; color: var(--muted-color);”>Atenúa el brillo de la pantalla para leer de noche.</p>
           </div>
-          <div style=”display:flex; align-items:center; gap:10px;”>
-            <input type=”range” id=”brightnessRange” min=”0.45” max=”1.15” step=”0.05” value=”1” />
-            <span id=”brightnessVal”>100%</span>
-          </div>
+          <input type=”range” id=”brightness-slider” min=”30” max=”100” value=”100” oninput=”setAppBrightness(this.value)” />
         </div>
 
         <div class=”setting-row”>
           <div>
-            <strong data-i18n=”fontSetting”>Tamaño de letra</strong>
-            <div style=”font-size:0.85rem; color:var(--text-muted);” data-i18n=”fontDesc”>Ajusta el tamaño del texto para mayor comodidad.</div>
+            <strong id=”set-font-label”>Tamaño de letra</strong>
+            <p style=”font-size: 0.85em; color: var(--muted-color);”>Ajusta la escala del texto de lectura.</p>
           </div>
-          <div style=”display:flex; gap:8px;”>
-            <button class=”btn btn-outline btn-sm” onclick=”changeFontSize(-0.1)”>A-</button>
-            <button class=”btn btn-outline btn-sm” onclick=”resetFontSize()”>100%</button>
-            <button class=”btn btn-outline btn-sm” onclick=”changeFontSize(0.1)”>A+</button>
+          <div style=”display: flex; gap: 0.4rem;”>
+            <button class=”btn btn-outline” onclick=”changeFontSize(-0.1)”>A-</button>
+            <button class=”btn btn-outline” onclick=”resetFontSize()”>100%</button>
+            <button class=”btn btn-outline” onclick=”changeFontSize(0.1)”>A+</button>
           </div>
         </div>
 
         <div class=”setting-row”>
           <div>
-            <strong data-i18n=”seasonSetting”>Modo ambiental automático por temporada</strong>
-            <div style=”font-size:0.85rem; color:var(--text-muted);” data-i18n=”seasonDesc”>Adapta colores y motivos en Adviento/Navidad y Semana Santa/Pascua.</div>
+            <strong id=”set-season-label”>Ambiente automático por temporada</strong>
+            <p style=”font-size: 0.85em; color: var(--muted-color);”>Adapta colores y pantalla ambiental en Navidad y Pascua.</p>
           </div>
-          <button class=”btn btn-outline” id=”seasonToggleBtn”>Activado</button>
+          <select id=”season-override” onchange=”applySeasonTheme()”>
+            <option value=”auto”>Automático (según fecha)</option>
+            <option value=”advent”>Adviento / Navidad</option>
+            <option value=”easter”>Semana Santa / Pascua</option>
+            <option value=”ordinary”>Tiempo Ordinario</option>
+          </select>
         </div>
       </div>
     </section>
   </main>
 
-  <!—PANTALLA AMBIENTAL / REPOSO 
-  <div id=”ambientOverlay” onclick=”toggleAmbient(false)”>
-    <div class=”ambient-décor” id=”ambientDecor”>✝️</div>
-    <div class=”ambient-verse” id=”ambientVerse”></div>
-    <div class=”ambient-ref” id=”ambientRef”></div>
-    <div class=”ambient-hint” data-i18n=”ambientExit”>Toca cualquier parte de la pantalla para volver</div>
+  <!—PANTALLA AMBIENTAL 
+  <div id=”ambient-screen” onclick=”closeAmbient()”>
+    <div id=”ambient-décor”>✝️</div>
+    <p id=”ambient-verse”></p>
+    <p id=”ambient-ref”></p>
+    <small id=”ambient-exit-hint”>Toca cualquier parte de la pantalla para volver</small>
   </div>
 
+  <!—NAVEGACIÓN INFERIOR 
+  <nav class=”bottom-nav”>
+    <button id=”nav-home” class=”active” onclick=”switchTab(‘home’)”>🏠 <span data-i18n=”navHome”>Inicio</span></button>
+    <button id=”nav-hymnal” onclick=”switchTab(‘hymnal’)”>📖 <span data-i18n=”navHymnal”>Himnario</span></button>
+    <button id=”nav-bible” onclick=”switchTab(‘bible’)”>✝️ <span data-i18n=”navBible”>Biblia</span></button>
+    <button id=”nav-settings” onclick=”switchTab(‘settings’)”>⚙️ <span data-i18n=”navSettings”>Ajustes</span></button>
+  </nav>
+
   <script>
-    // Traducciones de interfaz
-    Const I18N = {
-      Es: {
-        appTitle: “Iglesia Morava”,
-        appSubtitle: “Himnario, Liturgias y Sagrada Escritura”,
-        ambientBtn: “Modo Ambiental”,
-        tabBible: “Biblia”,
-        tabHymnal: “Himnario”,
-        tabLiturgy: “Liturgias”,
-        tabFavorites: “Favoritos”,
-        tabSettings: “Ajustes”,
-        personalizeName: “Personalizar nombre”,
-        verseOfDayLabel: “Versículo del día”,
-        copyBtn: “Copiar”,
-        bibleReaderTitle: “Lectura Bíblica”,
-        testamentLabel: “Testamento”,
-        oldTestament: “Antiguo Testamento”,
-        newTestament: “Nuevo Testamento”,
-        bookLabel: “Libro”,
-        chapterLabel: “Capítulo”,
-        filterLabel: “Filtrar en capítulo”,
-        hymnalTitle: “Himnario Moravo”,
-        hymnalDesc: “Selecciona la primera o segunda parte del himnario para abrirlo en el visor o descargarlo.”,
-        hymnalPart1: “Himnario — Parte 1”,
-        hymnalPart2: “Himnario — Parte 2”,
-        viewHere: “Abrir aquí”,
-        openExternal: “Pestaña nueva”,
-        liturgyTitle: “Liturgias de la Iglesia Morava”,
-        liturgyDoc: “Documento de Liturgias”,
-        favoritesTitle: “Versículos Favoritos”,
-        favoritesEmpty: “Aún no has guardado versículos favoritos. Toca la estrella junto a cualquier versículo para guardarlo aquí.”,
-        settingsTitle: “Ajustes de Lectura y Ambiente”,
-        themeSetting: “Tema / Fondo”,
-        themeDesc: “Alterna entre fondo claro para el día y oscuro para la noche.”,
-        brightnessSetting: “Brillo adaptable de la app”,
-        brightnessDesc: “Regula la intensidad visual dentro de la aplicación.”,
-        fontSetting: “Tamaño de letra”,
-        fontDesc: “Ajusta el tamaño del texto para mayor comodidad.”,
-        seasonSetting: “Modo ambiental automático por temporada”,
-        seasonDesc: “Adapta colores y motivos en Adviento/Navidad y Semana Santa/Pascua.”,
-        ambientExit: “Toca cualquier parte de la pantalla para volver”,
-        
+    // Catálogo de 66 libros (39 AT + 27 NT)
+    Const BIBLE_BOOKS = {
+      Old: [
+        { es: “Génesis”, en: “Genesis” }, { es: “Éxodo”, en: “Exodus” }, { es: “Levítico”, en: “Leviticus” },
+        { es: “Números”, en: “Numbers” }, { es: “Deuteronomio”, en: “Deuteronomy” }, { es: “Josué”, en: “Joshua” },
+        { es: “Jueces”, en: “Judges” }, { es: “Rut”, en: “Ruth” }, { es: “1 Samuel”, en: “1 Samuel” },
+        { es: “2 Samuel”, en: “2 Samuel” }, { es: “1 Reyes”, en: “1 Kings” }, { es: “2 Reyes”, en: “2 Kings” },
+        { es: “1 Crónicas”, en: “1 Chronicles” }, { es: “2 Crónicas”, en: “2 Chronicles” }, { es: “Esdras”, en: “Ezra” },
+        { es: “Nehemías”, en: “Nehemiah” }, { es: “Ester”, en: “Esther” }, { es: “Job”, en: “Job” },
+        { es: “Salmos”, en: “Psalms” }, { es: “Proverbios”, en: “Proverbs” }, { es: “Eclesiastés”, en: “Ecclesiastes” },
+        { es: “Cantares”, en: “Song of Solomon” }, { es: “Isaías”, en: “Isaiah” }, { es: “Jeremías”, en: “Jeremiah” },
+        { es: “Lamentaciones”, en: “Lamentations” }, { es: “Ezequiel”, en: “Ezekiel” }, { es: “Daniel”, en: “Daniel” },
+        { es: “Oseas”, en: “Hosea” }, { es: “Joel”, en: “Joel” }, { es: “Amós”, en: “Amos” },
+        { es: “Abdías”, en: “Obadiah” }, { es: “Jonás”, en: “Jonah” }, { es: “Miqueas”, en: “Micah” },
+        { es: “Nahúm”, en: “Nahum” }, { es: “Habacuc”, en: “Habakkuk” }, { es: “Sofonías”, en: “Zephaniah” },
+        { es: “Hageo”, en: “Haggai” }, { es: “Zacarías”, en: “Zechariah” }, { es: “Malaquías”, en: “Malachi” }
+      ],
+      New: [
+        { es: “Mateo”, en: “Matthew” }, { es: “Marcos”, en: “Mark” }, { es: “Lucas”, en: “Luke” },
+        { es: “Juan”, en: “John” }, { es: “Hechos”, en: “Acts” }, { es: “Romanos”, en: “Romans” },
+        { es: “1 Corintios”, en: “1 Corinthians” }, { es: “2 Corintios”, en: “2 Corinthians” }, { es: “Gálatas”, en: “Galatians” },
+        { es: “Efesios”, en: “Ephesians” }, { es: “Filipenses”, en: “Philippians” }, { es: “Colosenses”, en: “Colossians” },
+        { es: “1 Tesalonicenses”, en: “1 Thessalonians” }, { es: “2 Tesalonicenses”, en: “2 Thessalonians” },
+        { es: “1 Timoteo”, en: “1 Timothy” }, { es: “2 Timoteo”, en: “2 Timothy” }, { es: “Tito”, en: “Titus” },
+        { es: “Filemón”, en: “Philemon” }, { es: “Hebreos”, en: “Hebrews” }, { es: “Santiago”, en: “James” },
+        { es: “1 Pedro”, en: “1 Peter” }, { es: “2 Pedro”, en: “2 Peter” }, { es: “1 Juan”, en: “1 John” },
+        { es: “2 Juan”, en: “2 John” }, { es: “3 Juan”, en: “3 John” }, { es: “Judas”, en: “Jude” },
+        { es: “Apocalipsis”, en: “Revelation” }
+      ]
+    };
+
+    // Citas diarias rotativas (referencias para reflexión diaria)
+    Const DAILY_PASSAGES = [
+      { ref: “Salmos 23:1 / Psalm 23:1”, es: “El Señor es mi pastor; nada me faltará.”, en: “The Lord is my shepherd; I shall not want.” },
+      { ref: “Juan 3:16 / John 3:16”, es: “Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito.”, en: “For God so loved the world, that he gave his only begotten Son.” },
+      { ref: “Filipenses 4:13 / Philippians 4:13”, es: “Todo lo puedo en Cristo que me fortalece.”, en: “I can do all things through Christ which strengtheneth me.” },
+      { ref: “Proverbios 3:5 / Proverbs 3:5”, es: “Confía en el Señor de todo corazón, y no te apoyes en tu propia prudencia.”, en: “Trust in the Lord with all thine heart; and lean not unto thine own understanding.” },
+      { ref: “Isaías 41:10 / Isaiah 41:10”, es: “No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios.”, en: “Fear thou not; for I am with thee: be not dismayed; for I am thy God.” },
+      { ref: “Mateo 11:28 / Matthew 11:28”, es: “Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.”, en: “Come unto me, all ye that labour and are heavy laden, and I will give you rest.” },
+      { ref: “Salmos 46:1 / Psalm 46:1”, es: “Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.”, en: “God is our refuge and strength, a very present help in trouble.” }
+    ];
+
+    Let state = {
+      Lang: localStorage.getItem(“moravian_lang”) || “es”,
+      darkMode: localStorage.getItem(“moravian_dark”) === “true”,
+      brightness: parseInt(localStorage.getItem(“moravian_brightness”) || “100”, 10),
+      fontScale: parseFloat(localStorage.getItem(“moravian_font”) || “1”),
+      userName: localStorage.getItem(“moravian_username”) || “”,
+      seasonOverride: localStorage.getItem(“moravian_season”) || “auto”,
+      favorites: JSON.parse(localStorage.getItem(“moravian_favorites”) || “[]”),
+      currentBookData: null,
+      showingFavorites: false
+    };
+
+    // Inicialización
+    Window.addEventListener(“DOMContentLoaded”, () => {
+      If (state.darkMode) document.body.classList.add(“dark-mode”);
+      Document.getElementById(“brightness-slider”).value = state.brightness;
+      setAppBrightness(state.brightness);
+      document.documentElement.style.setProperty(“—font-scale”, state.fontScale);
+      document.getElementById(“user-name-input”).value = state.userName;
+      document.getElementById(“season-override”).value = state.seasonOverride;
+
+      applySeasonTheme();
+      updateGreetingAndDailyVerse();
+      populateBooks();
+      renderFavorites();
+    });
+
+    // Navegación entre pestañas
+    Function switchTab(tabId) {
+      Document.querySelectorAll(“.section”).forEach(s => s.classList.remove(“active”));
+      Document.querySelectorAll(“.bottom-nav button”).forEach(b => b.classList.remove(“active”));
+      Document.getElementById(“sec-“ + tabId).classList.add(“active”);
+      Document.getElementById(“nav-“ + tabId).classList.add(“active”);
+    }
+
+    // Cambio de idioma ES / EN
+    Function toggleLang() {
+      State.lang = state.lang === “es” ? “en” : “es”;
+      localStorage.setItem(“moravian_lang”, state.lang);
+      updateGreetingAndDailyVerse();
+      applySeasonTheme();
+      populateBooks();
+    }
+
+    // Saludo personal y versículo del día
+    Function saveUserName() {
+      State.userName = document.getElementById(“user-name-input”).value.trim();
+      localStorage.setItem(“moravian_username”, state.userName);
+      updateGreetingAndDailyVerse();
+    }
+
+    Function updateGreetingAndDailyVerse() {
+      Const now = new Date();
+      Const hour = now.getHours();
+      Let greet = “”;
+
+      If (state.lang === “es”) {
+        If (hour < 12) greet = “Buenos días”;
+        Else if (hour < 18) greet = “Buenas tardes”;
+        Else greet = “Buenas noches”;
+        Document.getElementById(“greeting-text”).textContent = state.userName ? `${greet}, ${state.userName}` : `¡${greet}!`;
+        Document.getElementById(“date-text”).textContent = now.toLocaleDateString(“es-NI”, { weekday: “long”, year: “numeric”, month: “long”, day: “numeric” });
+        Document.getElementById(“votd-title”).textContent = “Pasaje del Día”;
+      } else {
+        If (hour < 12) greet = “Good morning”;
+        Else if (hour < 18) greet = “Good afternoon”;
+        Else greet = “Good evening”;
+        Document.getElementById(“greeting-text”).textContent = state.userName ? `${greet}, ${state.userName}` : `${greet}!`;
+        Document.getElementById(“date-text”).textContent = now.toLocaleDateString(“en-US”, { weekday: “long”, year: “numeric”, month: “long”, day: “numeric” });
+        Document.getElementById(“votd-title”).textContent = “Daily Scripture”;
+      }
+
+      Const startOfYear = new Date(now.getFullYear(), 0, 0);
+      Const dayOfYear = Math.floor((now – startOfYear) / (1000 * 60 * 60 * 24));
+      Const passage = DAILY_PASSAGES[dayOfYear % DAILY_PASSAGES.length];
+
+      Document.getElementById(“votd-text”).textContent = `”${passage[state.lang]}”`;
+      Document.getElementById(“votd-ref”).textContent = passage.ref;
+      Document.getElementById(“ambient-verse”).textContent = `”${passage[state.lang]}”`;
+      Document.getElementById(“ambient-ref”).textContent = passage.ref;
+    }
+
+    Function copyDailyVerse() {
+      Const text = `${document.getElementById(“votd-text”).textContent} — ${document.getElementById(“votd-ref”).textContent}`;
+      Navigator.clipboard?.writeText(text);
+      Alert(state.lang === “es” ? “Pasaje copiado al portapapeles” : “Scripture copied to clipboard”);
+    }
+
+    // Visor PDF de Himnarios y Liturgias
+    Function loadPdf(file, title) {
+      Document.getElementById(“pdf-frame”).src = file;
+      Document.getElementById(“current-pdf-title”).textContent = title;
+      Document.getElementById(“pdf-download-link”).href = file;
+    }
+
+    // Módulo de Biblia (carga JSON desde biblia/es/… y biblia/en/…)
+    Function populateBooks() {
+      Const testament = document.getElementById(“testament-select”).value;
+      Const bookSelect = document.getElementById(“book-select”);
+      bookSelect.innerHTML = “”;
+
+      BIBLE_BOOKS[testament].forEach((book, idx) => {
+        Const opt = document.createElement(“option”);
+        Opt.value = idx;
+        Opt.textContent = state.lang === “es” ? book.es : book.en;
+        bookSelect.appendChild(opt);
+      });
+
+      loadBookData();
+    }
+
+    Async function loadBookData() {
+      Const testament = document.getElementById(“testament-select”).value;
+      Const bookIdx = parseInt(document.getElementById(“book-select”).value, 10);
+      Const bookObj = BIBLE_BOOKS[testament][bookIdx];
+      Const bookName = state.lang === “es” ? bookObj.es : bookObj.en;
+
+      Const folder = state.lang === “es”
+        ? (testament === “old” ? “biblia/es/antiguo-testamento” : “biblia/es/nuevo-testamento”)
+        : (testament === “old” ? “biblia/en/old-testament” : “biblia/en/new-testament”);
+
+      Const filePath = `${folder}/${encodeURIComponent(bookName)}.json`;
+      Const container = document.getElementById(“verses-container”);
+      Container.innerHTML = `<p style=”color: var(--muted-color);”>${state.lang === “es” ? “Cargando libro…” : “Loading book…”}</p>`;
+
+      Try {
+        Const response = await fetch(filePath);
+        If (!response.ok) throw new Error(“No encontrado”);
+        Const data = await response.json();
+        State.currentBookData = normalizeBookJson(data, bookName);
+        populateChapters();
+      } catch (err) {
+        State.currentBookData = null;
+        Document.getElementById(“chapter-select”).innerHTML = “”;
+        Container.innerHTML = `<p style=”color: var(--muted-color);”>${
+          State.lang === “es”
+            ? `No se pudo abrir <strong>${filePath}</strong>. Verifica que el archivo JSON exista en esa carpeta con ese nombre exacto.`
+            : `Could not load <strong>${filePath}</strong>. Make sure the JSON file exists in that folder with the exact name.`
+        }</p>`;
+      }
+    }
+
+    // Normaliza distintos esquemas de JSON bíblicos de GitHub
+    Function normalizeBookJson(raw, bookName) {
+      If (Array.isArray(raw.chapters)) {
+        Return {
+          Name: raw.book || bookName,
+          Chapters: raw.chapters.map((ch, idx) => ({
+            Chapter: ch.chapter || (idx + 1),
+            Verses: Array.isArray(ch.verses)
+              ? ch.verses.map((v, vi) => ({
+                  Verse: v.verse || (vi + 1),
+                  Text: typeof v === “string” ? v : (v.text || “”)
+                }))
+              : []
+          }))
+        };
+      }
+      Return { name: bookName, chapters: [] };
+    }
+
+    Function populateChapters() {
+      Const chapSelect = document.getElementById(“chapter-select”);
+      chapSelect.innerHTML = “”;
+      if (!state.currentBookData) return;
+
+      state.currentBookData.chapters.forEach((ch, idx) => {
+        const opt = document.createElement(“option”);
+        opt.value = idx;
+        opt.textContent = (state.lang === “es” ? “Capítulo “ : “Chapter “) + ch.chapter;
+        chapSelect.appendChild(opt);
+      });
+
+      renderChapter();
+    }
+
+    Function renderChapter() {
+      Const container = document.getElementById(“verses-container”);
+      If (!state.currentBookData || !state.currentBookData.chapters.length) return;
+
+      Const chapIdx = parseInt(document.getElementById(“chapter-select”).value || “0”, 10);
+      Const chapterObj = state.currentBookData.chapters[chapIdx];
+      Const filter = document.getElementById(“bible-search”).value.trim().toLowerCase();
+
+      Document.getElementById(“chapter-heading”).textContent =
+        `${state.currentBookData.name} ${chapterObj.chapter}`;
+
+      Container.innerHTML = “”;
+      chapterObj.verses
+        .filter(v => !filter || v.text.toLowerCase().includes(filter) || String(v.verse) === filter)
+        .forEach(v => {
+          Const refKey = `${state.currentBookData.name} ${chapterObj.chapter}:${v.verse}`;
+          Const isSaved = state.favorites.some(f => f.ref === refKey);
+
+          Const row = document.createElement(“div”);
+          Row.className = “verse-item”;
+          Row.innerHTML = `
+            <div><span class=”verse-num”>${v.verse}</span>${v.text}</div>
+            <button class=”fav-btn ${isSaved ? “saved” : “”}” title=”Favorito” onclick=’toggleFavorite(${JSON.stringify(refKey)}, ${JSON.stringify(v.text)})’>★</button>
+          `;
+          Container.appendChild(row);
+        });
+    }
+
+    // Favoritos en localStorage
+    Function toggleFavorite(ref, text) {
+      Const idx = state.favorites.findIndex(f => f.ref === ref);
+      If (idx >= 0) state.favorites.splice(idx, 1);
+      Else state.favorites.push({ ref, text });
+
+      localStorage.setItem(“moravian_favorites”, JSON.stringify(state.favorites));
+      renderChapter();
+      renderFavorites();
+    }
+
+    Function renderFavorites() {
+      Const container = document.getElementById(“favorites-container”);
+      If (!state.favorites.length) {
+        Container.innerHTML = `<p style=”color: var(--muted-color);”>${
+          State.lang === “es” ? “Aún no tienes versículos favoritos guardados.” : “No saved favorite verses yet.”
+        }</p>`;
+        Return;
+      }
+      Container.innerHTML = “”;
+      State.favorites.forEach(fav => {
+        Const div = document.createElement(“div”);
+        div.className = “verse-item”;
+        div.innerHTML = `
+          <div><strong>${fav.ref}</strong>: ${fav.text}</div>
+          <button class=”fav-btn saved” onclick=’toggleFavorite(${JSON.stringify(fav.ref)}, ${JSON.stringify(fav.text)})’>✕</button>
+        `;
+        Container.appendChild(div);
+      });
+    }
+
+    Function toggleFavoritesView() {
+      State.showingFavorites = !state.showingFavorites;
+      Document.getElementById(“favorites-panel”).style.display = state.showingFavorites ? “block” : “none”;
+      Document.getElementById(“bible-reader”).style.display = state.showingFavorites ? “none” : “block”;
+    }
+
+    // Ajustes: Tema, Brillo adaptable y Tamaño de letra
+    Function toggleDarkMode() {
+      State.darkMode = !state.darkMode;
+      Document.body.classList.toggle(“dark-mode”, state.darkMode);
+      localStorage.setItem(“moravian_dark”, state.darkMode);
+    }
+
+    Function setAppBrightness(val) {
+      State.brightness = parseInt(val, 10);
+      localStorage.setItem(“moravian_brightness”, state.brightness);
+      const darkness = (100 – state.brightness) / 100 * 0.7;
+      document.getElementById(“brightness-overlay”).style.opacity = darkness.toFixed(2);
+    }
+
+    Function changeFontSize(delta) {
+      State.fontScale = Math.min(1.5, Math.max(0.8, +(state.fontScale + delta).toFixed(2)));
+      localStorage.setItem(“moravian_font”, state.fontScale);
+      document.documentElement.style.setProperty(“—font-scale”, state.fontScale);
+    }
+
+    Function resetFontSize() {
+      State.fontScale = 1;
+      localStorage.setItem(“moravian_font”, “1”);
+      document.documentElement.style.setProperty(“—font-scale”, “1”);
+    }
+
+    // Modo Ambiental automático por temporada (Iglesia Morava)
+    Function detectCurrentSeason() {
+      Const override = document.getElementById(“season-override”).value;
+      State.seasonOverride = override;
+      localStorage.setItem(“moravian_season”, override);
+      if (override !== “auto”) return override;
+
+      const now = new Date();
+      const month = now.getMonth() + 1; // 1 – 12
+      if (month === 12) return “advent”; // Adviento y Navidad
+      if (month === 3 || month === 4) return “easter”; // Cuaresma / Semana Santa / Pascua
+      return “ordinary”;
+    }
+
+    Function applySeasonTheme() {
+      Const season = detectCurrentSeason();
+      Document.body.classList.remove(“season-advent”, “season-easter”, “season-ordinary”);
+      Document.body.classList.add(“season-“ + season);
+
+      Const label = document.getElementById(“season-label”);
+      Const décor = document.getElementById(“ambient-décor”);
+
+      If (season === “advent”) {
+        Label.textContent = state.lang === “es” ? “Adviento y Navidad” : “Advent & Christmas”;
+        Décor.textContent = “🎄 ⭐ 🕯️”;
+      } else if (season === “easter”) {
+        Label.textContent = state.lang === “es” ? “Semana Santa y Pascua” : “Holy Week & Easter”;
+        Décor.textContent = “✝️ 🌅 🕊️”;
+      } else {
+        Label.textContent = state.lang === “es” ? “Iglesia Morava” : “Moravian Church”;
+        Décor.textContent = “✝️ 📖 🎶”;
+      }
+    }
+
+    Function openAmbient() {
+      Document.getElementById(“ambient-screen”).classList.add(“active”);
+    }
+
+    Function closeAmbient() {
+      Document.getElementById(“ambient-screen”).classList.remove(“active”);
+    }
+  </script>
+</body>
+</html>
 
 
