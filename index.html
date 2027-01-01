@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,6 +15,7 @@
       --primary: #8c4a43;
       --primary-dark: #6c3731;
       --border: #e3d3ce;
+      --pattern: rgba(140, 74, 67, 0.055);
       --scale: 1;
     }
 
@@ -26,6 +28,7 @@
       --primary: #c47a72;
       --primary-dark: #9c5952;
       --border: #463533;
+      --pattern: rgba(196, 122, 114, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,20 +37,14 @@
       font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(140, 74, 67, 0.14), transparent 46%),
-        radial-gradient(circle at 88% 12%, rgba(108, 55, 49, 0.09), transparent 48%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(245, 239, 233, 0.92) 100%);
+        radial-gradient(circle at 12% 0%, rgba(140, 74, 67, 0.12), transparent 46%),
+        repeating-linear-gradient(45deg, var(--pattern) 0px, var(--pattern) 2px, transparent 2px, transparent 26px),
+        repeating-linear-gradient(-45deg, var(--pattern) 0px, var(--pattern) 2px, transparent 2px, transparent 26px);
       color: var(--text);
       font-size: calc(16px * var(--scale));
       line-height: 1.55;
       padding-bottom: 84px;
       min-height: 100vh;
-    }
-
-    body.dark {
-      background-image:
-        radial-gradient(circle at 12% 0%, rgba(196, 122, 114, 0.14), transparent 46%),
-        linear-gradient(180deg, #171110 0%, #1d1514 100%);
     }
 
     #dim { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 9999; }
@@ -88,9 +85,7 @@
       font-size: 0.72rem; background: rgba(255, 255, 255, 0.2); color: #ffffff;
     }
 
-    #drawerBackdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 200;
-    }
+    #drawerBackdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 200; }
     #drawerBackdrop.show { display: block; }
 
     aside#drawer {
@@ -99,14 +94,11 @@
       transition: left 0.22s ease; display: flex; flex-direction: column; overflow-y: auto;
     }
     aside#drawer.open { left: 0; }
-
     .drawer-head {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #ffffff; padding: 20px 16px; display: flex; align-items: center; gap: 12px;
     }
-    .drawer-head img {
-      width: 52px; height: 52px; border-radius: 50%; background: #fff; padding: 2px; object-fit: cover;
-    }
+    .drawer-head img { width: 52px; height: 52px; border-radius: 50%; background: #fff; padding: 2px; object-fit: cover; }
     .drawer-links { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
     .drawer-links button {
       background: transparent; color: var(--text); border: none; text-align: left;
@@ -137,20 +129,6 @@
       border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(42, 32, 31, 0.05);
     }
     .card h2, .card h3 { color: var(--primary); margin-bottom: 8px; }
-
-    .quick-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px;
-    }
-    .quick-tile {
-      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 10px; text-align: center; cursor: pointer; display: flex; flex-direction: column;
-      align-items: center; gap: 6px; color: var(--text); font-weight: 600;
-    }
-    .quick-tile:hover { border-color: var(--primary); color: var(--primary); }
-    .quick-dot {
-      width: 38px; height: 38px; border-radius: 50%; background: var(--primary); color: #fff;
-      display: flex; align-items: center; justify-content: center; font-size: 1rem;
-    }
 
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -192,10 +170,11 @@
     }
     .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .social-links a {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
       text-decoration: none; font-weight: 600; font-size: 0.86rem; color: #fff; background: var(--primary);
     }
     .social-links a:hover { background: var(--primary-dark); }
+    .social-links svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
 
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 2px solid var(--border);
@@ -288,207 +267,10 @@
           <button class="sec" onclick="copyVotd()" data-i18n="copyPassage"></button>
         </div>
       </div>
-
-      <div class="card">
-        <h3 data-i18n="quickAccessTitle"></h3>
-        <div class="quick-grid">
-          <button class="quick-tile" onclick="goTab('hymnal')"><span class="quick-dot">♪</span><span data-i18n="navHymnal"></span></button>
-          <button class="quick-tile" onclick="goTab('bible')"><span class="quick-dot">✝</span><span data-i18n="navBible"></span></button>
-          <button class="quick-tile" onclick="goTab('bible'); toggleFavs(true);"><span class="quick-dot">★</span><span data-i18n="favoritesBtn"></span></button>
-          <button class="quick-tile" onclick="shareApp()"><span class="quick-dot">↗</span><span data-i18n="shareBtn"></span></button>
-          <button class="quick-tile" onclick="goTab('account')"><span class="quick-dot">👤</span><span data-i18n="navAccount"></span></button>
-          <button class="quick-tile" onclick="goTab('settings')"><span class="quick-dot">⚙</span><span data-i18n="navSettings"></span></button>
-        </div>
-      </div>
     </section>
 
     <section id="tab-hymnal" class="section">
       <div class="card">
         <h2 data-i18n="navHymnal"></h2>
         <div class="row">
-          <button id="subLitBtn" class="active-sub" onclick="switchHymnalMode('liturgies')" data-i18n="liturgiesBtn"></button>
-          <button id="subHymBtn" class="sec" onclick="switchHymnalMode('hymnals')" data-i18n="hymnalBtn"></button>
-        </div>
-
-        <div id="modePanel" class="mode-panel liturgy-panel">
-          <div class="row" style="margin-top:0;">
-            <input id="hymnSearchInput" type="number" min="1" onkeydown="if(event.key==='Enter')searchHymnalNumber()" />
-            <button onclick="searchHymnalNumber()" data-i18n="searchBtn"></button>
-            <span id="liturgyNavGroup" class="row" style="margin:0;">
-              <button class="sec" onclick="changePage(-1)" data-i18n="prevPageBtn"></button>
-              <button class="sec" onclick="changePage(1)" data-i18n="nextPageBtn"></button>
-            </span>
-          </div>
-        </div>
-
-        <p id="pdfTitle" style="margin-top:12px; font-weight:700; color:var(--primary);"></p>
-        <p id="pageInfo" class="pdf-status"></p>
-
-        <div class="pdf-stage">
-          <p id="pdfStatus" class="pdf-status"></p>
-          <canvas id="pdfCanvas" style="display:none;"></canvas>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-bible" class="section">
-      <div class="card">
-        <h2 data-i18n="bibleHeading"></h2>
-        <div class="row">
-          <select id="testamentSel" onchange="fillBooks()"></select>
-          <select id="bookSel" onchange="loadBook()"></select>
-          <select id="chapSel" onchange="showChap()"></select>
-          <button class="sec" onclick="toggleFavs()" data-i18n="favoritesBtn"></button>
-        </div>
-      </div>
-
-      <div class="card" id="readerBox">
-        <h3 id="chapTitle"></h3>
-        <div id="versesBox"></div>
-      </div>
-
-      <div class="card" id="favsBox" style="display:none;">
-        <h3 data-i18n="favoritesHeading"></h3>
-        <div id="favList"></div>
-      </div>
-    </section>
-
-    <section id="tab-account" class="section">
-      <div class="card" id="sessionCard" style="display:none;">
-        <h2 data-i18n="activeAccountTitle"></h2>
-        <p id="sessionDetails" style="margin:8px 0;"></p>
-        <div class="row">
-          <button class="sec" onclick="logoutAccount()" data-i18n="logoutBtn"></button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="row" style="margin-top:0;">
-          <button id="authLoginTab" class="active-sub" onclick="switchAuthMode('login')" data-i18n="loginTab"></button>
-          <button id="authRegisterTab" class="sec" onclick="switchAuthMode('register')" data-i18n="registerTab"></button>
-          <button id="authRecoverTab" class="sec" onclick="switchAuthMode('recover')" data-i18n="recoverTab"></button>
-        </div>
-
-        <form id="loginForm" onsubmit="handleLogin(event)" class="form-grid">
-          <input id="loginEmail" type="email" required data-i18n-placeholder="emailPlaceholder" />
-          <input id="loginPass" type="password" required data-i18n-placeholder="passPlaceholder" />
-          <button type="submit" data-i18n="loginTab"></button>
-        </form>
-
-        <form id="registerForm" onsubmit="handleRegister(event)" class="form-grid" style="display:none;">
-          <input id="regFirstName" type="text" required data-i18n-placeholder="firstNamePlaceholder" />
-          <input id="regLastName" type="text" required data-i18n-placeholder="lastNamePlaceholder" />
-          <input id="regEmail" type="email" required data-i18n-placeholder="emailPlaceholder" />
-          <input id="regCountry" type="text" required data-i18n-placeholder="countryPlaceholder" />
-          <input id="regPass" type="password" required data-i18n-placeholder="passPlaceholder" />
-          <input id="regPassConfirm" type="password" required data-i18n-placeholder="confirmPassPlaceholder" />
-          <button type="submit" data-i18n="createAccountBtn"></button>
-        </form>
-
-        <form id="recoverForm" onsubmit="handleRecover(event)" class="form-grid" style="display:none;">
-          <input id="recPhone" type="tel" required data-i18n-placeholder="phonePlaceholder" />
-          <input id="recCountry" type="text" required data-i18n-placeholder="countryPlaceholder" />
-          <input id="recRegion" type="text" required data-i18n-placeholder="regionPlaceholder" />
-          <input id="recCode" type="text" data-i18n-placeholder="codePlaceholder" />
-          <button type="submit" data-i18n="sendCodeBtn"></button>
-        </form>
-        <p id="authFeedback" class="pdf-status" style="margin-top:10px; text-align:left;"></p>
-      </div>
-    </section>
-
-    <section id="tab-settings" class="section">
-      <div class="card">
-        <h2 data-i18n="settingsHeading"></h2>
-        <div class="setting-item">
-          <span data-i18n="languageLabel"></span>
-          <select id="langSelect" style="max-width:220px;" onchange="setLang(this.value)">
-            <option value="es">Español</option>
-            <option value="en">English</option>
-          </select>
-        </div>
-        <div class="setting-item">
-          <span data-i18n="darkModeLabel"></span>
-          <button onclick="toggleDark()" data-i18n="toggleThemeBtn"></button>
-        </div>
-        <div class="setting-item">
-          <span data-i18n="brightnessLabel"></span>
-          <input type="range" min="30" max="100" value="100" oninput="setDim(this.value)" />
-        </div>
-        <div class="setting-item">
-          <span data-i18n="fontSizeLabel"></span>
-          <div class="row" style="margin:0;">
-            <button class="sec" onclick="zoomText(-0.1)">A-</button>
-            <button class="sec" onclick="zoomText(0)">100%</button>
-            <button class="sec" onclick="zoomText(0.1)">A+</button>
-          </div>
-        </div>
-        <div class="setting-item">
-          <span data-i18n="clearCacheLabel"></span>
-          <button class="sec" onclick="clearLocalCache()" data-i18n="clearCacheBtn"></button>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-about" class="section">
-      <div class="card">
-        <h2 data-i18n="aboutBtn"></h2>
-        <p data-i18n="aboutText"></p>
-      </div>
-    </section>
-
-    <section id="tab-privacy" class="section">
-      <div class="card">
-        <h2 data-i18n="privacyBtn"></h2>
-        <p data-i18n="privacyText"></p>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div data-i18n="copyrightText"></div>
-      <div class="social-links">
-        <a href="https://api.whatsapp.com/send/?phone=50584455417&text&type=phone_number&app_absent=0&wame_ctl=1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://www.facebook.com/share/1H2VGySL2q/" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.instagram.com/jhormanduart?knvt=a2RjMmduYzUxd21r" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </div>
-    </footer>
-  </main>
-
-  <div id="ambient" onclick="closeAmbient()">
-    <div style="font-size:2.6rem; margin-bottom:12px;">✝️</div>
-    <p id="ambQuote" style="max-width:620px; font-size:1.35rem; font-style:italic;"></p>
-    <p id="ambRef" style="margin-top:10px; font-weight:700;"></p>
-    <small style="margin-top:24px; opacity:0.85;" data-i18n="ambientHint"></small>
-  </div>
-
-  <nav class="bottom-nav">
-    <button id="n-home" class="active" onclick="goTab('home')" data-i18n="navHome"></button>
-    <button id="n-hymnal" onclick="goTab('hymnal')" data-i18n="navHymnal"></button>
-    <button id="n-bible" onclick="goTab('bible')" data-i18n="navBible"></button>
-    <button id="n-settings" onclick="goTab('settings')" data-i18n="navSettings"></button>
-  </nav>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    const I18N = {
-      es: {
-        docTitle: "Iglesia Morava — Himnario, Liturgias y Biblia",
-        appTitle: "Iglesia Morava",
-        ambientBtn: "Pantalla Ambiental",
-        heroTitle: "Comunidad Morava Criolla",
-        heroSub: "Himnario, liturgias y Sagrada Escritura en un solo lugar.",
-        votdLabel: "Pasaje del Día",
-        copyPassage: "Copiar pasaje",
-        quickAccessTitle: "Accesos rápidos",
-        loginOrRegisterBtn: "Iniciar sesión o crear cuenta",
-        navHome: "Inicio", navHymnal: "Himnario", navBible: "Biblia", navAccount: "Cuenta", navSettings: "Ajustes",
-        shareBtn: "Compartir", aboutBtn: "Acerca de", privacyBtn: "Privacidad",
-        liturgiesBtn: "Liturgias", hymnalBtn: "Himnario",
-        liturgyPagePlaceholder: "Escribe el número de página...", hymnalNumberPlaceholder: "Escribe el número de himno...",
-        searchBtn: "Buscar", prevPageBtn: "Anterior", nextPageBtn: "Siguiente",
-        loadingPdf: "Mostrando página...", pdfError: "No se pudo mostrar esta página.", pageOf: "Página {p} de {t}",
-        bibleHeading: "Biblia", oldTestament: "Antiguo Testamento", newTestament: "Nuevo Testamento",
-        favoritesBtn: "★ Favoritos", favoritesHeading: "Favoritos", chapterPrefix: "Capítulo ",
-        loadingBook: "Cargando pasaje...", fileNotFound: "No se encontró el archivo de este libro: ", noFavorites: "Sin favoritos guardados.",
-        activeAccountTitle: "Sesión activa", logoutBtn: "Cerrar sesión",
-        loginTab: "Iniciar sesión", registerTab: "Crear cuenta", recoverTab: "Recuperar contraseña",
-        firstNamePlaceholder:
+          <button id="subLitBtn" class="active-sub" onclick="switchHymnalMode('liturgies')"
