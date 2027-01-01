@@ -42,7 +42,6 @@
       color: var(--text);
       font-size: calc(16px * var(--scale));
       line-height: 1.55;
-      padding-bottom: 84px;
       min-height: 100vh;
     }
 
@@ -52,8 +51,8 @@
       background: linear-gradient(95deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #ffffff;
       padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
       align-items: center;
       position: sticky;
       top: 0;
@@ -61,27 +60,66 @@
       box-shadow: 0 4px 16px rgba(42, 32, 31, 0.18);
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
     .menu-btn {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.45);
       color: #ffffff;
-      font-size: 1.2rem;
-      padding: 6px 11px;
+      font-size: 1.15rem;
+      padding: 7px 10px;
       border-radius: 10px;
       line-height: 1;
+      cursor: pointer;
     }
+
+    .brand-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+    }
+
     .logo-wrap {
-      width: 44px; height: 44px; border-radius: 50%; background: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.85); display: flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px; border-radius: 50%; background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.9); display: flex; align-items: center; justify-content: center;
       overflow: hidden; flex-shrink: 0;
     }
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .logo-fallback { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
-    .brand h1 { font-size: 1.1rem; color: #ffffff; font-weight: 700; }
+    .brand-center h1 { font-size: 1.08rem; color: #ffffff; font-weight: 700; line-height: 1.15; }
     .badge {
-      display: inline-block; margin-top: 2px; padding: 2px 9px; border-radius: 999px;
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
       font-size: 0.72rem; background: rgba(255, 255, 255, 0.2); color: #ffffff;
+    }
+
+    nav.top-nav {
+      position: sticky;
+      top: 86px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px;
+      z-index: 115;
+      gap: 4px;
+    }
+    nav.top-nav button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      flex: 1;
+    }
+    nav.top-nav button.active {
+      color: var(--primary);
+      background: var(--surface-soft);
+      border-bottom: 2px solid var(--primary);
+      border-radius: 8px 8px 0 0;
     }
 
     #drawerBackdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 200; }
@@ -97,26 +135,22 @@
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #ffffff; padding: 20px 16px; display: flex; align-items: center; gap: 12px;
     }
-    .drawer-head img { width: 52px; height: 52px; border-radius: 50%; background: #fff; padding: 2px; object-fit: cover; }
+    .drawer-head img { width: 48px; height: 48px; border-radius: 50%; background: #fff; padding: 2px; object-fit: cover; }
     .drawer-links { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
     .drawer-links button {
       background: transparent; color: var(--text); border: none; text-align: left;
-      padding: 11px 14px; border-radius: 10px; font-weight: 600;
+      padding: 11px 14px; border-radius: 10px; font-weight: 600; cursor: pointer;
     }
     .drawer-links button:hover { background: var(--surface-soft); color: var(--primary); }
     .drawer-sep { height: 1px; background: var(--border); margin: 6px 10px; }
 
-    main { max-width: 960px; margin: 16px auto; padding: 0 14px; }
+    main { max-width: 960px; margin: 16px auto 24px; padding: 0 14px; }
 
     .hero-banner {
       background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 70%, #9f5b53 100%);
       color: #ffffff; border-radius: 16px; padding: 18px 20px; margin-bottom: 14px;
       box-shadow: 0 10px 24px rgba(61, 31, 28, 0.16);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-    }
-    .hero-media { display: flex; align-items: center; gap: 14px; }
-    .hero-emblem {
-      width: 60px; height: 60px; border-radius: 14px; background: #ffffff; padding: 4px; object-fit: cover; flex-shrink: 0;
     }
     .hero-banner p { color: #f6ebe9; font-size: 0.92rem; margin-top: 3px; }
     .hero-banner button.sec {
@@ -130,7 +164,6 @@
     .card h2, .card h3 { color: var(--primary); margin-bottom: 8px; }
 
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
 
     input, select, button { padding: 10px 13px; border-radius: 10px; font-size: 0.94rem; }
     input, select {
@@ -165,22 +198,15 @@
 
     footer.site-footer {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-top: 18px; text-align: center; color: var(--muted); font-size: 0.88rem;
+      padding: 18px 16px; margin-top: 18px; text-align: center; color: var(--muted); font-size: 0.88rem;
     }
-    .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .social-links a {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
       text-decoration: none; font-weight: 600; font-size: 0.86rem; color: #fff; background: var(--primary);
     }
     .social-links a:hover { background: var(--primary-dark); }
     .social-links svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
-
-    nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 2px solid var(--border);
-      display: flex; justify-content: space-around; padding: 7px 0; z-index: 120;
-    }
-    nav.bottom-nav button { background: transparent; border: none; color: var(--muted); font-size: 0.84rem; }
-    nav.bottom-nav button.active { color: var(--primary); border-bottom: 2px solid var(--primary); border-radius: 0; }
 
     #ambient {
       display: none; position: fixed; inset: 0;
@@ -190,7 +216,7 @@
     #ambient.show { display: flex; }
 
     #toast {
-      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: var(--primary-dark); color: #fff; padding: 8px 16px; border-radius: 999px;
       font-size: 0.88rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 9500;
     }
@@ -206,15 +232,14 @@
     <div class="drawer-head">
       <img src="logo-moravian.jpg" alt="Moravian Church" onerror="this.style.display='none'" />
       <div>
-        <strong id="drawerUserName">Invitado</strong>
-        <div id="drawerUserMeta" style="font-size:0.8rem; opacity:0.9;"></div>
+        <strong data-i18n="appTitle">Iglesia Morava</strong>
+        <div style="font-size:0.8rem; opacity:0.9;" data-i18n="heroTitle">Comunidad Morava Criolla</div>
       </div>
     </div>
     <div class="drawer-links">
       <button onclick="goTab('home'); closeDrawer();" data-i18n="navHome">Inicio</button>
       <button onclick="goTab('hymnal'); closeDrawer();" data-i18n="navHymnal">Himnario</button>
       <button onclick="goTab('bible'); closeDrawer();" data-i18n="navBible">Biblia</button>
-      <button onclick="goTab('account'); closeDrawer();" data-i18n="navAccount">Cuenta</button>
       <button onclick="goTab('settings'); closeDrawer();" data-i18n="navSettings">Ajustes</button>
       <div class="drawer-sep"></div>
       <button onclick="shareApp(); closeDrawer();" data-i18n="shareBtn">Compartir</button>
@@ -224,28 +249,31 @@
   </aside>
 
   <header>
-    <div class="brand">
-      <button class="menu-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
+    <button class="menu-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
+    <div class="brand-center">
       <div class="logo-wrap">
         <img src="logo-moravian.jpg" alt="Moravian Church Logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
         <span class="logo-fallback">✝</span>
       </div>
-      <div>
-        <h1 data-i18n="appTitle">Iglesia Morava</h1>
-        <span class="badge" id="seasonTag">Iglesia Morava Criolla</span>
-      </div>
+      <h1 data-i18n="appTitle">Iglesia Morava</h1>
+      <span class="badge" id="seasonTag">Iglesia Morava Criolla</span>
     </div>
+    <span></span>
   </header>
+
+  <nav class="top-nav">
+    <button id="n-home" class="active" onclick="goTab('home')" data-i18n="navHome">Inicio</button>
+    <button id="n-hymnal" onclick="goTab('hymnal')" data-i18n="navHymnal">Himnario</button>
+    <button id="n-bible" onclick="goTab('bible')" data-i18n="navBible">Biblia</button>
+    <button id="n-settings" onclick="goTab('settings')" data-i18n="navSettings">Ajustes</button>
+  </nav>
 
   <main>
     <section id="tab-home" class="section active">
       <div class="hero-banner">
-        <div class="hero-media">
-          <img src="logo-moravian.jpg" alt="Moravian Emblem" class="hero-emblem" onerror="this.style.display='none'" />
-          <div>
-            <strong data-i18n="heroTitle">Comunidad Morava Criolla</strong>
-            <p data-i18n="heroSub">Himnario, liturgias y Sagrada Escritura en un solo lugar.</p>
-          </div>
+        <div>
+          <strong data-i18n="heroTitle">Comunidad Morava Criolla</strong>
+          <p data-i18n="heroSub">Himnario, liturgias y Sagrada Escritura en un solo lugar.</p>
         </div>
         <button class="sec" onclick="openAmbient()" data-i18n="ambientBtn">Pantalla Ambiental</button>
       </div>
@@ -253,9 +281,6 @@
       <div class="card">
         <h2 id="greet">Bienvenido</h2>
         <p id="todayDate" style="color:var(--muted);"></p>
-        <div class="row">
-          <button id="homeAccountBtn" class="sec" onclick="goTab('account')" data-i18n="loginOrRegisterBtn">Iniciar sesión o crear cuenta</button>
-        </div>
       </div>
 
       <div class="card">
@@ -288,7 +313,6 @@
         </div>
 
         <p id="pdfTitle" style="margin-top:12px; font-weight:700; color:var(--primary);">Liturgias</p>
-        <p id="pageInfo" class="pdf-status"></p>
 
         <div class="pdf-stage">
           <p id="pdfStatus" class="pdf-status"></p>
@@ -316,49 +340,6 @@
       <div class="card" id="favsBox" style="display:none;">
         <h3 data-i18n="favoritesHeading">Favoritos</h3>
         <div id="favList"></div>
-      </div>
-    </section>
-
-    <section id="tab-account" class="section">
-      <div class="card" id="sessionCard" style="display:none;">
-        <h2 data-i18n="activeAccountTitle">Sesión activa</h2>
-        <p id="sessionDetails" style="margin:8px 0;"></p>
-        <div class="row">
-          <button class="sec" onclick="logoutAccount()" data-i18n="logoutBtn">Cerrar sesión</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="row" style="margin-top:0;">
-          <button id="authLoginTab" class="active-sub" onclick="switchAuthMode('login')" data-i18n="loginTab">Iniciar sesión</button>
-          <button id="authRegisterTab" class="sec" onclick="switchAuthMode('register')" data-i18n="registerTab">Crear cuenta</button>
-          <button id="authRecoverTab" class="sec" onclick="switchAuthMode('recover')" data-i18n="recoverTab">Recuperar contraseña</button>
-        </div>
-
-        <form id="loginForm" onsubmit="handleLogin(event)" class="form-grid">
-          <input id="loginEmail" type="email" required data-i18n-placeholder="emailPlaceholder" placeholder="Correo electrónico" />
-          <input id="loginPass" type="password" required data-i18n-placeholder="passPlaceholder" placeholder="Contraseña" />
-          <button type="submit" data-i18n="loginTab">Iniciar sesión</button>
-        </form>
-
-        <form id="registerForm" onsubmit="handleRegister(event)" class="form-grid" style="display:none;">
-          <input id="regFirstName" type="text" required data-i18n-placeholder="firstNamePlaceholder" placeholder="Nombre" />
-          <input id="regLastName" type="text" required data-i18n-placeholder="lastNamePlaceholder" placeholder="Apellido" />
-          <input id="regEmail" type="email" required data-i18n-placeholder="emailPlaceholder" placeholder="Correo electrónico" />
-          <input id="regCountry" type="text" required data-i18n-placeholder="countryPlaceholder" placeholder="País" />
-          <input id="regPass" type="password" required data-i18n-placeholder="passPlaceholder" placeholder="Contraseña" />
-          <input id="regPassConfirm" type="password" required data-i18n-placeholder="confirmPassPlaceholder" placeholder="Confirmar contraseña" />
-          <button type="submit" data-i18n="createAccountBtn">Crear cuenta</button>
-        </form>
-
-        <form id="recoverForm" onsubmit="handleRecover(event)" class="form-grid" style="display:none;">
-          <input id="recPhone" type="tel" required data-i18n-placeholder="phonePlaceholder" placeholder="Número de teléfono" />
-          <input id="recCountry" type="text" required data-i18n-placeholder="countryPlaceholder" placeholder="País" />
-          <input id="recRegion" type="text" required data-i18n-placeholder="regionPlaceholder" placeholder="Región" />
-          <input id="recCode" type="text" data-i18n-placeholder="codePlaceholder" placeholder="Código de verificación" />
-          <button type="submit" data-i18n="sendCodeBtn">Enviar código</button>
-        </form>
-        <p id="authFeedback" class="pdf-status" style="margin-top:10px; text-align:left;"></p>
       </div>
     </section>
 
@@ -413,7 +394,7 @@
     <section id="tab-privacy" class="section">
       <div class="card">
         <h2 data-i18n="privacyBtn">Privacidad</h2>
-        <p data-i18n="privacyText">La cuenta, favoritos y ajustes se almacenan localmente en tu navegador (localStorage).</p>
+        <p data-i18n="privacyText">Los favoritos y ajustes se almacenan localmente en tu navegador (localStorage).</p>
       </div>
     </section>
 
@@ -443,13 +424,6 @@
     <small style="margin-top:24px; opacity:0.85;" data-i18n="ambientHint">Toca para volver</small>
   </div>
 
-  <nav class="bottom-nav">
-    <button id="n-home" class="active" onclick="goTab('home')" data-i18n="navHome">Inicio</button>
-    <button id="n-hymnal" onclick="goTab('hymnal')" data-i18n="navHymnal">Himnario</button>
-    <button id="n-bible" onclick="goTab('bible')" data-i18n="navBible">Biblia</button>
-    <button id="n-settings" onclick="goTab('settings')" data-i18n="navSettings">Ajustes</button>
-  </nav>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     const I18N = {
@@ -461,32 +435,21 @@
         heroSub: "Himnario, liturgias y Sagrada Escritura en un solo lugar.",
         votdLabel: "Pasaje del Día",
         copyPassage: "Copiar pasaje",
-        loginOrRegisterBtn: "Iniciar sesión o crear cuenta",
-        navHome: "Inicio", navHymnal: "Himnario", navBible: "Biblia", navAccount: "Cuenta", navSettings: "Ajustes",
+        navHome: "Inicio", navHymnal: "Himnario", navBible: "Biblia", navSettings: "Ajustes",
         shareBtn: "Compartir", aboutBtn: "Acerca de", privacyBtn: "Privacidad",
         liturgiesBtn: "Liturgias", hymnalBtn: "Himnario",
         liturgyPagePlaceholder: "Escribe el número de página...", hymnalNumberPlaceholder: "Escribe el número de himno...",
         searchBtn: "Buscar", prevPageBtn: "Anterior", nextPageBtn: "Siguiente",
-        loadingPdf: "Mostrando página...", pdfError: "No se pudo mostrar esta página.", pageOf: "Página {p} de {t}",
+        loadingPdf: "Mostrando página...", pdfError: "No se pudo mostrar esta página.",
         bibleHeading: "Biblia", oldTestament: "Antiguo Testamento", newTestament: "Nuevo Testamento",
         favoritesBtn: "★ Favoritos", favoritesHeading: "Favoritos", chapterPrefix: "Capítulo ",
         loadingBook: "Cargando pasaje...", fileNotFound: "No se encontró el archivo de este libro: ", noFavorites: "Sin favoritos guardados.",
-        activeAccountTitle: "Sesión activa", logoutBtn: "Cerrar sesión",
-        loginTab: "Iniciar sesión", registerTab: "Crear cuenta", recoverTab: "Recuperar contraseña",
-        firstNamePlaceholder: "Nombre", lastNamePlaceholder: "Apellido", emailPlaceholder: "Correo electrónico",
-        countryPlaceholder: "País", passPlaceholder: "Contraseña", confirmPassPlaceholder: "Confirmar contraseña",
-        createAccountBtn: "Crear cuenta", phonePlaceholder: "Número de teléfono", regionPlaceholder: "Región",
-        codePlaceholder: "Código de verificación", sendCodeBtn: "Enviar código",
-        passMismatch: "Las contraseñas no coinciden.", accountCreated: "Cuenta creada y guardada en este dispositivo.",
-        loginOk: "Sesión iniciada.", loginFail: "Correo o contraseña incorrectos.",
-        codeSent: "Código de verificación enviado (demo local): 4829", codeVerified: "Código verificado.",
-        guestLabel: "Invitado",
         settingsHeading: "Ajustes", languageLabel: "Idioma de la aplicación", darkModeLabel: "Modo oscuro",
         toggleThemeBtn: "Cambiar tema", brightnessLabel: "Brillo en pantalla", fontSizeLabel: "Tamaño de letra",
         shareLabel: "Compartir aplicación", clearCacheLabel: "Datos locales", clearCacheBtn: "Limpiar caché",
         cacheCleared: "Caché local limpiada.", versionLabel: "Versión",
         aboutText: "Aplicación web bilingüe de apoyo comunitario para la Iglesia Morava Criolla.",
-        privacyText: "La cuenta, favoritos y ajustes se almacenan localmente en tu navegador (localStorage).",
+        privacyText: "Los favoritos y ajustes se almacenan localmente en tu navegador (localStorage).",
         copyrightText: "© 2027 Iglesia Morava Criolla — Todos los derechos reservados.",
         ambientHint: "Toca para volver", copiedToast: "Pasaje copiado", linkCopied: "Enlace copiado",
         seasonAdvent: "Adviento y Navidad", seasonOrdinary: "Iglesia Morava Criolla",
@@ -500,32 +463,21 @@
         heroSub: "Hymnal, liturgies, and Holy Scripture in one place.",
         votdLabel: "Verse of the Day",
         copyPassage: "Copy passage",
-        loginOrRegisterBtn: "Sign in or create account",
-        navHome: "Home", navHymnal: "Hymnal", navBible: "Bible", navAccount: "Account", navSettings: "Settings",
+        navHome: "Home", navHymnal: "Hymnal", navBible: "Bible", navSettings: "Settings",
         shareBtn: "Share", aboutBtn: "About", privacyBtn: "Privacy",
         liturgiesBtn: "Liturgies", hymnalBtn: "Hymnal",
         liturgyPagePlaceholder: "Enter page number...", hymnalNumberPlaceholder: "Enter hymn number...",
         searchBtn: "Search", prevPageBtn: "Previous", nextPageBtn: "Next",
-        loadingPdf: "Showing page...", pdfError: "Could not display this page.", pageOf: "Page {p} of {t}",
+        loadingPdf: "Showing page...", pdfError: "Could not display this page.",
         bibleHeading: "Bible", oldTestament: "Old Testament", newTestament: "New Testament",
         favoritesBtn: "★ Favorites", favoritesHeading: "Favorites", chapterPrefix: "Chapter ",
         loadingBook: "Loading passage...", fileNotFound: "Book file not found: ", noFavorites: "No saved favorites.",
-        activeAccountTitle: "Active session", logoutBtn: "Sign out",
-        loginTab: "Sign in", registerTab: "Create account", recoverTab: "Forgot password",
-        firstNamePlaceholder: "First name", lastNamePlaceholder: "Last name", emailPlaceholder: "Email",
-        countryPlaceholder: "Country", passPlaceholder: "Password", confirmPassPlaceholder: "Confirm password",
-        createAccountBtn: "Create account", phonePlaceholder: "Phone number", regionPlaceholder: "Region",
-        codePlaceholder: "Verification code", sendCodeBtn: "Send code",
-        passMismatch: "Passwords do not match.", accountCreated: "Account created and saved on this device.",
-        loginOk: "Signed in.", loginFail: "Invalid email or password.",
-        codeSent: "Verification code sent (local demo): 4829", codeVerified: "Code verified.",
-        guestLabel: "Guest",
         settingsHeading: "Settings", languageLabel: "Application language", darkModeLabel: "Dark mode",
         toggleThemeBtn: "Switch theme", brightnessLabel: "Screen brightness", fontSizeLabel: "Font size",
         shareLabel: "Share application", clearCacheLabel: "Local data", clearCacheBtn: "Clear cache",
         cacheCleared: "Local cache cleared.", versionLabel: "Version",
         aboutText: "Bilingual community web app for the Creole Moravian Church.",
-        privacyText: "Account data, favorites, and settings stay locally in your browser (localStorage).",
+        privacyText: "Favorites and settings stay locally in your browser (localStorage).",
         copyrightText: "© 2027 Creole Moravian Church — All rights reserved.",
         ambientHint: "Tap to return", copiedToast: "Passage copied", linkCopied: "Link copied",
         seasonAdvent: "Advent & Christmas", seasonOrdinary: "Creole Moravian Church",
@@ -570,17 +522,14 @@
       { refEs: "Isaías 41:10", refEn: "Isaiah 41:10", es: "No temas, porque yo estoy contigo.", en: "Fear thou not; for I am with thee." }
     ];
 
-    const HYMNAL_CONFIG = { vol1: "himnario-1.pdf", vol1Offset: 3, vol2: "himnario-2.pdf", vol2StartHymn: 1, vol2Offset: 0 };
+    const HYMNAL_CONFIG = { vol1: "himnario-1.pdf", vol1Offset: 0, vol2: "himnario-2.pdf", vol2StartHymn: 1, vol2Offset: 0 };
 
     let lang = localStorage.getItem("m_lang") || "es";
     let scale = parseFloat(localStorage.getItem("m_scale") || "1");
     let favs = JSON.parse(localStorage.getItem("m_favs") || "[]");
-    let users = JSON.parse(localStorage.getItem("m_users") || "[]");
-    let activeUser = JSON.parse(localStorage.getItem("m_session") || "null");
     let hymnalMode = "liturgies";
     let pdfCache = {};
     let currentPage = 1;
-    let totalPagesShown = 0;
     let bookData = null;
 
     if (window.pdfjsLib) {
@@ -600,8 +549,6 @@
       const input = document.getElementById("hymnSearchInput");
       input.placeholder = hymnalMode === "liturgies" ? t("liturgyPagePlaceholder") : t("hymnalNumberPlaceholder");
       document.getElementById("pdfTitle").textContent = hymnalMode === "liturgies" ? t("liturgiesBtn") : t("hymnalBtn");
-      updatePageInfo(totalPagesShown);
-      syncAccountUI();
       fillTestaments();
       renderFavs();
     }
@@ -617,96 +564,11 @@
 
     function goTab(id) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll("nav.bottom-nav button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("nav.top-nav button").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + id).classList.add("active");
       const navBtn = document.getElementById("n-" + id);
       if (navBtn) navBtn.classList.add("active");
       if (id === "hymnal" && !document.getElementById("pdfCanvas").width) switchHymnalMode(hymnalMode);
-    }
-
-    function syncAccountUI() {
-      const nameEl = document.getElementById("drawerUserName");
-      const metaEl = document.getElementById("drawerUserMeta");
-      const sessionCard = document.getElementById("sessionCard");
-      const homeBtn = document.getElementById("homeAccountBtn");
-      if (activeUser) {
-        const full = `${activeUser.firstName} ${activeUser.lastName}`.trim();
-        nameEl.textContent = full;
-        metaEl.textContent = `${activeUser.email} · ${activeUser.country}`;
-        sessionCard.style.display = "block";
-        document.getElementById("sessionDetails").textContent = `${full} — ${activeUser.email} (${activeUser.country})`;
-        homeBtn.style.display = "none";
-      } else {
-        nameEl.textContent = t("guestLabel");
-        metaEl.textContent = "";
-        sessionCard.style.display = "none";
-        homeBtn.style.display = "inline-block";
-      }
-    }
-
-    function switchAuthMode(mode) {
-      document.getElementById("loginForm").style.display = mode === "login" ? "grid" : "none";
-      document.getElementById("registerForm").style.display = mode === "register" ? "grid" : "none";
-      document.getElementById("recoverForm").style.display = mode === "recover" ? "grid" : "none";
-      document.getElementById("authLoginTab").className = mode === "login" ? "active-sub" : "sec";
-      document.getElementById("authRegisterTab").className = mode === "register" ? "active-sub" : "sec";
-      document.getElementById("authRecoverTab").className = mode === "recover" ? "active-sub" : "sec";
-      document.getElementById("authFeedback").textContent = "";
-    }
-
-    function handleRegister(e) {
-      e.preventDefault();
-      const pass = document.getElementById("regPass").value;
-      const confirmPass = document.getElementById("regPassConfirm").value;
-      if (pass !== confirmPass) {
-        document.getElementById("authFeedback").textContent = t("passMismatch");
-        return;
-      }
-      const user = {
-        firstName: document.getElementById("regFirstName").value.trim(),
-        lastName: document.getElementById("regLastName").value.trim(),
-        email: document.getElementById("regEmail").value.trim().toLowerCase(),
-        country: document.getElementById("regCountry").value.trim(),
-        pass
-      };
-      users = users.filter(u => u.email !== user.email).concat(user);
-      localStorage.setItem("m_users", JSON.stringify(users));
-      activeUser = user;
-      localStorage.setItem("m_session", JSON.stringify(user));
-      e.target.reset();
-      syncAccountUI();
-      renderHome();
-      document.getElementById("authFeedback").textContent = t("accountCreated");
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("loginPass").value;
-      const found = users.find(u => u.email === email && u.pass === pass);
-      if (!found) {
-        document.getElementById("authFeedback").textContent = t("loginFail");
-        return;
-      }
-      activeUser = found;
-      localStorage.setItem("m_session", JSON.stringify(found));
-      e.target.reset();
-      syncAccountUI();
-      renderHome();
-      document.getElementById("authFeedback").textContent = t("loginOk");
-    }
-
-    function handleRecover(e) {
-      e.preventDefault();
-      const code = document.getElementById("recCode").value.trim();
-      document.getElementById("authFeedback").textContent = code ? t("codeVerified") : t("codeSent");
-    }
-
-    function logoutAccount() {
-      activeUser = null;
-      localStorage.removeItem("m_session");
-      syncAccountUI();
-      renderHome();
     }
 
     function switchHymnalMode(mode) {
@@ -718,7 +580,7 @@
       document.getElementById("modePanel").className = `mode-panel ${isLit ? "liturgy-panel" : "hymnal-panel"}`;
       document.getElementById("liturgyNavGroup").style.display = isLit ? "flex" : "none";
       applyTranslations();
-      renderSinglePage(isLit ? "liturgias.pdf" : HYMNAL_CONFIG.vol1, isLit ? 1 : 1 + HYMNAL_CONFIG.vol1Offset);
+      renderSinglePage(isLit ? "liturgias.pdf" : HYMNAL_CONFIG.vol1, 1);
     }
 
     async function getPdfDocument(file) {
@@ -747,7 +609,6 @@
         const doc = await getPdfDocument(file);
         const clamped = Math.min(Math.max(1, pageNumber), doc.numPages);
         currentPage = clamped;
-        totalPagesShown = doc.numPages;
         const page = await doc.getPage(clamped);
         const viewport = page.getViewport({ scale: 1.2 });
         const ctx = canvas.getContext("2d");
@@ -756,7 +617,6 @@
         await page.render({ canvasContext: ctx, viewport }).promise;
         canvas.style.display = "block";
         statusEl.style.display = "none";
-        updatePageInfo(doc.numPages);
       } catch {
         canvas.style.display = "none";
         statusEl.textContent = t("pdfError");
@@ -776,11 +636,6 @@
 
     function changePage(delta) {
       if (hymnalMode === "liturgies") renderSinglePage("liturgias.pdf", currentPage + delta);
-    }
-
-    function updatePageInfo(total) {
-      const el = document.getElementById("pageInfo");
-      el.textContent = total ? t("pageOf").replace("{p}", currentPage).replace("{t}", total) : "";
     }
 
     function fillTestaments() {
@@ -809,7 +664,7 @@
       const now = new Date();
       const h = now.getHours();
       const greetWord = h < 12 ? t("greetMorning") : h < 18 ? t("greetAfternoon") : t("greetEvening");
-      document.getElementById("greet").textContent = activeUser ? `${greetWord}, ${activeUser.firstName}` : greetWord;
+      document.getElementById("greet").textContent = greetWord;
       document.getElementById("todayDate").textContent = now.toLocaleDateString(
         lang === "es" ? "es-NI" : "en-US",
         { weekday: "long", year: "numeric", month: "long", day: "numeric" }
@@ -919,8 +774,8 @@
       });
     }
 
-    function toggleFavs(forceShow = false) {
-      const show = forceShow ? true : document.getElementById("favsBox").style.display === "none";
+    function toggleFavs() {
+      const show = document.getElementById("favsBox").style.display === "none";
       document.getElementById("favsBox").style.display = show ? "block" : "none";
       document.getElementById("readerBox").style.display = show ? "none" : "block";
       renderFavs();
@@ -948,3 +803,4 @@
   </script>
 </body>
 </html>
+ 
