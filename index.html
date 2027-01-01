@@ -6,15 +6,14 @@
   <title>Iglesia Morava — Himnario, Liturgias y Biblia</title>
   <style>
     :root {
-      --bg: #f6efe9;
+      --bg: #f5efe9;
       --surface: #ffffff;
-      --surface-soft: #fcf8f5;
+      --surface-soft: #fbf7f4;
       --text: #2a201f;
       --muted: #6c5957;
       --primary: #8c4a43;
       --primary-dark: #6c3731;
-      --border: #e2d1cc;
-      --pattern: rgba(140, 74, 67, 0.065);
+      --border: #e3d3ce;
       --scale: 1;
     }
 
@@ -27,51 +26,34 @@
       --primary: #c47a72;
       --primary-dark: #9c5952;
       --border: #463533;
-      --pattern: rgba(196, 122, 114, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Segoe UI", Arial, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 10% 6%, rgba(140, 74, 67, 0.13) 0%, transparent 42%),
-        radial-gradient(circle at 90% 16%, rgba(108, 55, 49, 0.10) 0%, transparent 45%),
-        repeating-linear-gradient(
-          45deg,
-          var(--pattern) 0px,
-          var(--pattern) 2px,
-          transparent 2px,
-          transparent 24px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          var(--pattern) 0px,
-          var(--pattern) 2px,
-          transparent 2px,
-          transparent 24px
-        );
+        radial-gradient(circle at 12% 0%, rgba(140, 74, 67, 0.14), transparent 46%),
+        radial-gradient(circle at 88% 12%, rgba(108, 55, 49, 0.09), transparent 48%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(245, 239, 233, 0.92) 100%);
       color: var(--text);
       font-size: calc(16px * var(--scale));
       line-height: 1.55;
-      padding-bottom: 88px;
+      padding-bottom: 90px;
       min-height: 100vh;
     }
 
-    #dim {
-      position: fixed;
-      inset: 0;
-      background: #000;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 9999;
+    body.dark {
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(196, 122, 114, 0.14), transparent 46%),
+        linear-gradient(180deg, #171110 0%, #1d1514 100%);
     }
 
+    #dim { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 9999; }
+
     header {
-      background:
-        radial-gradient(circle at 92% 50%, rgba(255, 255, 255, 0.14), transparent 55%),
-        linear-gradient(95deg, var(--primary-dark) 0%, var(--primary) 100%);
+      background: linear-gradient(95deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #ffffff;
       padding: 12px 16px;
       display: flex;
@@ -80,87 +62,72 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 14px rgba(42, 32, 31, 0.22);
+      box-shadow: 0 4px 16px rgba(42, 32, 31, 0.18);
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
-
     .logo-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid #f4e7e5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: 50%; background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.85); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
     }
-
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .logo-fallback { color: var(--primary); font-weight: 700; font-size: 1.25rem; }
-
-    .brand h1 { font-size: 1.15rem; color: #ffffff; }
-
+    .logo-fallback { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+    .brand h1 { font-size: 1.15rem; color: #ffffff; font-weight: 700; }
     .badge {
-      display: inline-block;
-      margin-top: 3px;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+      display: inline-block; margin-top: 2px; padding: 2px 10px; border-radius: 999px;
+      font-size: 0.74rem; background: rgba(255, 255, 255, 0.2); color: #ffffff;
     }
-
-    .header-actions { display: flex; gap: 8px; }
 
     main { max-width: 960px; margin: 18px auto; padding: 0 14px; }
 
     .hero-banner {
-      background:
-        linear-gradient(120deg, rgba(108, 55, 49, 0.95) 0%, rgba(140, 74, 67, 0.90) 65%, rgba(66, 34, 31, 0.96) 100%);
+      background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 70%, #9f5b53 100%);
       color: #ffffff;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px 22px;
       margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 8px 20px rgba(61, 31, 28, 0.16);
+      box-shadow: 0 10px 24px rgba(61, 31, 28, 0.16);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
-    .hero-banner p { color: #f6ebe9; font-size: 0.95rem; margin-top: 4px; }
+    .hero-media {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-emblem {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-banner p { color: #f6ebe9; font-size: 0.94rem; margin-top: 4px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(42, 32, 31, 0.07);
+      box-shadow: 0 6px 18px rgba(42, 32, 31, 0.05);
     }
-
     .card h2, .card h3 { color: var(--primary); margin-bottom: 8px; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
-    input, select, button {
-      padding: 9px 13px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-
+    input, select, button { padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; }
     input, select {
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -168,140 +135,69 @@
       flex: 1;
       min-width: 140px;
     }
-
     button {
       background: var(--primary);
       color: #ffffff;
       border: 1px solid var(--primary);
       cursor: pointer;
       font-weight: 600;
-      transition: background 0.15s ease;
     }
-
     button:hover { background: var(--primary-dark); }
-
-    button.sec {
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-
-    header button.sec, .hero-banner button.sec {
+    button.sec { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+    button.active-sub { background: var(--primary-dark); outline: 2px solid var(--border); }
+    .hero-banner button.sec {
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .profile-meta {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     .section { display: none; }
     .section.active { display: block; }
 
+    .mode-panel {
+      margin-top: 12px; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .mode-panel.liturgy-panel { background: var(--surface-soft); border-left: 5px solid var(--primary-dark); }
+    .mode-panel.hymnal-panel { background: var(--surface); border: 2px solid var(--primary); }
+    .mode-panel.hymnal-panel input { font-size: 1.05rem; font-weight: 600; }
+
     .pdf-stage {
-      margin-top: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-soft);
-      padding: 14px;
-      min-height: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      margin-top: 12px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-soft); padding: 12px; min-height: 360px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
     }
+    #pdfCanvas { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 14px rgba(42,32,31,0.14); background: #fff; }
+    .pdf-status { color: var(--muted); font-size: 0.92rem; text-align: center; }
 
-    #pdfCanvas {
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0 4px 14px rgba(42, 32, 31, 0.14);
-      background: #ffffff;
-    }
-
-    .pdf-status {
-      color: var(--muted);
-      font-size: 0.95rem;
-      text-align: center;
-    }
-
-    .verse {
-      padding: 9px 4px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .setting-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .verse { padding: 9px 4px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; }
+    .setting-item { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .setting-item:last-child { border-bottom: none; }
 
     nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: var(--surface);
-      border-top: 2px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0;
-      z-index: 100;
-      box-shadow: 0 -4px 12px rgba(42, 32, 31, 0.08);
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 2px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 0; z-index: 100;
     }
-
-    nav button {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    nav button.active {
-      color: var(--primary);
-      border-bottom: 2px solid var(--primary);
-      border-radius: 0;
-    }
+    nav button { background: transparent; border: none; color: var(--muted); font-size: 0.85rem; }
+    nav button.active { color: var(--primary); border-bottom: 2px solid var(--primary); border-radius: 0; }
 
     #ambient {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.14), transparent 55%),
-        linear-gradient(160deg, #2d1917 0%, #8c4a43 58%, #d8b5b0 100%);
-      color: #ffffff;
-      z-index: 9000;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 28px;
+      display: none; position: fixed; inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.14), transparent 55%), linear-gradient(160deg, #2d1917 0%, #8c4a43 58%, #d8b5b0 100%);
+      color: #fff; z-index: 9000; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 28px;
     }
-
     #ambient.show { display: flex; }
 
     #toast {
-      position: fixed;
-      bottom: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--primary-dark);
-      color: #ffffff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 9500;
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--primary-dark); color: #fff; padding: 8px 16px; border-radius: 999px;
+      font-size: 0.88rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 9500;
     }
-
     #toast.show { opacity: 1; }
   </style>
 </head>
@@ -312,31 +208,26 @@
   <header>
     <div class="brand">
       <div class="logo-wrap">
-        <img
-          src="logo-moravian.jpg"
-          alt="Moravian Church Logo"
-          onload="this.nextElementSibling.style.display='none'"
-          onerror="this.style.display='none'"
-        />
+        <img src="logo-moravian.jpg" alt="Moravian Church Logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
         <span class="logo-fallback">✝</span>
       </div>
       <div>
-        <h1 data-i18n="appTitle">Iglesia Morava</h1>
+        <h1 data-i18n="appTitle"></h1>
         <span class="badge" id="seasonTag"></span>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="sec" onclick="toggleLang()" data-i18n="langBtn"></button>
-      <button onclick="openAmbient()" data-i18n-title="ambientTitle">✦</button>
-    </div>
+    <button onclick="openAmbient()" data-i18n-title="ambientTitle">✦</button>
   </header>
 
   <main>
     <section id="tab-home" class="section active">
       <div class="hero-banner">
-        <div>
-          <strong data-i18n="heroTitle"></strong>
-          <p data-i18n="heroSub"></p>
+        <div class="hero-media">
+          <img src="logo-moravian.jpg" alt="Moravian Emblem" class="hero-emblem" onerror="this.style.display='none'" />
+          <div>
+            <strong data-i18n="heroTitle"></strong>
+            <p data-i18n="heroSub"></p>
+          </div>
         </div>
         <button class="sec" onclick="openAmbient()" data-i18n="ambientBtn"></button>
       </div>
@@ -344,9 +235,16 @@
       <div class="card">
         <h2 id="greet"></h2>
         <p id="todayDate" style="color:var(--muted);"></p>
-        <div class="row">
-          <input id="nameInput" type="text" data-i18n-placeholder="namePlaceholder" />
-          <button onclick="saveName()" data-i18n="saveBtn"></button>
+        <p id="profileSummary" class="profile-meta"></p>
+
+        <div id="profileForm" class="row">
+          <input id="nameInput" type="text" data-i18n-placeholder="namePlaceholder" onkeydown="if(event.key==='Enter')saveProfile()" />
+          <input id="congInput" type="text" data-i18n-placeholder="congPlaceholder" onkeydown="if(event.key==='Enter')saveProfile()" />
+          <button onclick="saveProfile()" data-i18n="acceptBtn"></button>
+        </div>
+
+        <div id="profileActions" class="row" style="display:none;">
+          <button class="sec" onclick="editProfile()" data-i18n="editProfileBtn"></button>
         </div>
       </div>
 
@@ -362,7 +260,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3 data-i18n="hymnalCardTitle"></h3>
+          <h3 data-i18n="navHymnal"></h3>
           <p style="color:var(--muted);" data-i18n="hymnalCardDesc"></p>
           <div class="row"><button onclick="goTab('hymnal')" data-i18n="openHymnal"></button></div>
         </div>
@@ -376,27 +274,29 @@
 
     <section id="tab-hymnal" class="section">
       <div class="card">
-        <h2 data-i18n="hymnalHeading"></h2>
+        <h2 data-i18n="navHymnal"></h2>
         <div class="row">
-          <button onclick="selectDoc('liturgies.pdf', 'liturgies')" data-i18n="liturgiesBtn"></button>
-          <button onclick="selectDoc('himnario-1.pdf', 'hymnal1')" data-i18n="hymnal1Btn"></button>
-          <button onclick="selectDoc('himnario-2.pdf', 'hymnal2')" data-i18n="hymnal2Btn"></button>
+          <button id="subLitBtn" class="active-sub" onclick="switchHymnalMode('liturgies')" data-i18n="liturgiesBtn"></button>
+          <button id="subHymBtn" class="sec" onclick="switchHymnalMode('hymnals')" data-i18n="hymnalBtn"></button>
         </div>
 
-        <div class="row">
-          <input id="hymnNumberInput" type="number" min="1" data-i18n-placeholder="hymnNumPlaceholder" />
-          <button onclick="jumpToHymnNumber()" data-i18n="goHymnBtn"></button>
-          <button class="sec" onclick="changePage(-1)" data-i18n="prevPageBtn"></button>
-          <button class="sec" onclick="changePage(1)" data-i18n="nextPageBtn"></button>
+        <div id="modePanel" class="mode-panel liturgy-panel">
+          <div class="row" style="margin-top:0;">
+            <input id="hymnSearchInput" type="number" min="1" onkeydown="if(event.key==='Enter')searchHymnalNumber()" />
+            <button onclick="searchHymnalNumber()" data-i18n="searchBtn"></button>
+            <span id="liturgyNavGroup" class="row" style="margin:0;">
+              <button class="sec" onclick="changePage(-1)" data-i18n="prevPageBtn"></button>
+              <button class="sec" onclick="changePage(1)" data-i18n="nextPageBtn"></button>
+            </span>
+          </div>
         </div>
 
         <p id="pdfTitle" style="margin-top:12px; font-weight:700; color:var(--primary);"></p>
         <p id="pageInfo" class="pdf-status"></p>
 
         <div class="pdf-stage">
-          <p id="pdfStatus" class="pdf-status" data-i18n="pdfReadyHint"></p>
+          <p id="pdfStatus" class="pdf-status"></p>
           <canvas id="pdfCanvas" style="display:none;"></canvas>
-          <button id="loadPdfBtn" onclick="renderCurrentPdf()" data-i18n="loadDocBtn"></button>
         </div>
       </div>
     </section>
@@ -473,40 +373,37 @@
       es: {
         docTitle: "Iglesia Morava — Himnario, Liturgias y Biblia",
         appTitle: "Iglesia Morava",
-        langBtn: "EN / ES",
         ambientTitle: "Modo Ambiental",
         heroTitle: "Comunidad Morava Criolla",
         heroSub: "Himnario, liturgias y Sagrada Escritura en un solo lugar.",
         ambientBtn: "Pantalla Ambiental",
         namePlaceholder: "Escribe tu nombre...",
-        saveBtn: "Guardar",
+        congPlaceholder: "Congregación o ciudad (opcional)...",
+        acceptBtn: "Aceptar",
+        editProfileBtn: "Cambiar datos",
+        profileSavedPrefix: "Perfil guardado: ",
         votdLabel: "Pasaje del Día",
         copyPassage: "Copiar pasaje",
-        hymnalCardTitle: "Himnario y Liturgias",
-        hymnalCardDesc: "Liturgias y tomos 1 y 2 del himnario moravo.",
+        hymnalCardDesc: "Liturgias y himnario moravo en un solo lugar.",
         openHymnal: "Abrir Himnario",
-        bibleCardTitle: "Santa Biblia (ES / EN)",
+        bibleCardTitle: "Santa Biblia",
         bibleCardDesc: "Antiguo y Nuevo Testamento con favoritos.",
         readBible: "Leer Biblia",
-        hymnalHeading: "Himnario y Liturgias",
         liturgiesBtn: "Liturgias",
-        hymnal1Btn: "Himnario 1",
-        hymnal2Btn: "Himnario 2",
-        hymnNumPlaceholder: "Número de himno o página...",
-        goHymnBtn: "Ir al número",
+        hymnalBtn: "Himnario",
+        liturgyPagePlaceholder: "Escribe el número de página...",
+        hymnalNumberPlaceholder: "Escribe el número de himno...",
+        searchBtn: "Buscar",
         prevPageBtn: "Anterior",
         nextPageBtn: "Siguiente",
-        loadDocBtn: "Cargar documento aquí",
-        pdfReadyHint: "Selecciona un documento y pulsa Cargar documento aquí para leerlo sin salir de la app.",
-        loadingPdf: "Cargando documento...",
-        pdfError: "No se pudo cargar el PDF en este visor.",
+        loadingPdf: "Mostrando página...",
+        pdfError: "No se pudo mostrar esta página.",
         pageOf: "Página {p} de {t}",
         bibleHeading: "Biblia",
         oldTestament: "Antiguo Testamento",
         newTestament: "Nuevo Testamento",
         favoritesBtn: "★ Favoritos",
         favoritesHeading: "Favoritos",
-        bookDefault: "Libro",
         chapterPrefix: "Capítulo ",
         loadingBook: "Cargando pasaje...",
         fileNotFound: "No se encontró el archivo de este libro: ",
@@ -523,6 +420,7 @@
         navBible: "Biblia",
         navSettings: "Ajustes",
         copiedToast: "Pasaje copiado",
+        profileSavedToast: "Datos guardados",
         seasonAdvent: "Adviento y Navidad",
         seasonOrdinary: "Iglesia Morava Criolla",
         greetMorning: "Buenos días",
@@ -533,40 +431,37 @@
       en: {
         docTitle: "Moravian Church — Hymnal, Liturgies & Bible",
         appTitle: "Moravian Church",
-        langBtn: "ES / EN",
         ambientTitle: "Ambient Mode",
         heroTitle: "Creole Moravian Community",
         heroSub: "Hymnal, liturgies, and Holy Scripture in one place.",
         ambientBtn: "Ambient Screen",
         namePlaceholder: "Enter your name...",
-        saveBtn: "Save",
+        congPlaceholder: "Congregation or city (optional)...",
+        acceptBtn: "Accept",
+        editProfileBtn: "Update info",
+        profileSavedPrefix: "Saved profile: ",
         votdLabel: "Verse of the Day",
         copyPassage: "Copy passage",
-        hymnalCardTitle: "Hymnal & Liturgies",
-        hymnalCardDesc: "Liturgies and Volumes 1 and 2 of the Moravian hymnal.",
+        hymnalCardDesc: "Liturgies and Moravian hymnal in one place.",
         openHymnal: "Open Hymnal",
         bibleCardTitle: "Holy Bible",
         bibleCardDesc: "Old and New Testament with favorites.",
         readBible: "Read Bible",
-        hymnalHeading: "Hymnal & Liturgies",
         liturgiesBtn: "Liturgies",
-        hymnal1Btn: "Hymnal 1",
-        hymnal2Btn: "Hymnal 2",
-        hymnNumPlaceholder: "Hymn or page number...",
-        goHymnBtn: "Go to number",
+        hymnalBtn: "Hymnal",
+        liturgyPagePlaceholder: "Enter page number...",
+        hymnalNumberPlaceholder: "Enter hymn number...",
+        searchBtn: "Search",
         prevPageBtn: "Previous",
         nextPageBtn: "Next",
-        loadDocBtn: "Load document here",
-        pdfReadyHint: "Select a document and tap Load document here to read without leaving the app.",
-        loadingPdf: "Loading document...",
-        pdfError: "Could not load the PDF in this viewer.",
+        loadingPdf: "Showing page...",
+        pdfError: "Could not display this page.",
         pageOf: "Page {p} of {t}",
         bibleHeading: "Bible",
         oldTestament: "Old Testament",
         newTestament: "New Testament",
         favoritesBtn: "★ Favorites",
         favoritesHeading: "Favorites",
-        bookDefault: "Book",
         chapterPrefix: "Chapter ",
         loadingBook: "Loading passage...",
         fileNotFound: "Book file not found: ",
@@ -583,6 +478,7 @@
         navBible: "Bible",
         navSettings: "Settings",
         copiedToast: "Passage copied",
+        profileSavedToast: "Profile saved",
         seasonAdvent: "Advent & Christmas",
         seasonOrdinary: "Creole Moravian Church",
         greetMorning: "Good morning",
@@ -629,12 +525,22 @@
       { refEs: "Isaías 41:10", refEn: "Isaiah 41:10", es: "No temas, porque yo estoy contigo.", en: "Fear thou not; for I am with thee." }
     ];
 
+    const HYMNAL_CONFIG = {
+      vol1: "himnario-1.pdf",
+      vol1Offset: 3,
+      vol2: "himnario-2.pdf",
+      vol2StartHymn: 1,
+      vol2Offset: 0
+    };
+
     let lang = localStorage.getItem("m_lang") || "es";
     let scale = parseFloat(localStorage.getItem("m_scale") || "1");
     let favs = JSON.parse(localStorage.getItem("m_favs") || "[]");
-    let currentDoc = { file: "liturgias.pdf", key: "liturgies" };
-    let pdfDoc = null;
+    let profile = JSON.parse(localStorage.getItem("m_profile") || '{"name":"","cong":""}');
+    let hymnalMode = "liturgies";
+    let pdfCache = {};
     let currentPage = 1;
+    let totalPagesShown = 0;
     let bookData = null;
 
     if (window.pdfjsLib) {
@@ -643,7 +549,6 @@
 
     if (localStorage.getItem("m_dark") === "true") document.body.classList.add("dark");
     document.documentElement.style.setProperty("--scale", scale);
-    document.getElementById("nameInput").value = localStorage.getItem("m_name") || "";
     document.getElementById("langSelect").value = lang;
 
     function t(key) { return (I18N[lang] && I18N[lang][key]) || key; }
@@ -653,30 +558,145 @@
       document.title = t("docTitle");
       document.getElementById("langSelect").value = lang;
 
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        el.textContent = t(el.dataset.i18n);
-      });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-        el.placeholder = t(el.dataset.i18nPlaceholder);
-      });
-      document.querySelectorAll("[data-i18n-title]").forEach(el => {
-        el.title = t(el.dataset.i18nTitle);
-      });
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
 
-      const docLabels = { liturgies: t("liturgiesBtn"), hymnal1: t("hymnal1Btn"), hymnal2: t("hymnal2Btn") };
-      document.getElementById("pdfTitle").textContent = docLabels[currentDoc.key] || t("liturgiesBtn");
-      updatePageInfo();
+      const input = document.getElementById("hymnSearchInput");
+      if (hymnalMode === "liturgies") {
+        input.placeholder = t("liturgyPagePlaceholder");
+        document.getElementById("pdfTitle").textContent = t("liturgiesBtn");
+      } else {
+        input.placeholder = t("hymnalNumberPlaceholder");
+        document.getElementById("pdfTitle").textContent = t("hymnalBtn");
+      }
+
+      updatePageInfo(totalPagesShown);
       fillTestaments();
       renderFavs();
+    }
+
+    function syncProfileUI() {
+      const hasName = Boolean(profile.name);
+      document.getElementById("profileForm").style.display = hasName ? "none" : "flex";
+      document.getElementById("profileActions").style.display = hasName ? "flex" : "none";
+      const summary = document.getElementById("profileSummary");
+      if (hasName) {
+        summary.textContent = t("profileSavedPrefix") + profile.name + (profile.cong ? ` · ${profile.cong}` : "");
+      } else {
+        summary.textContent = "";
+      }
+    }
+
+    function saveProfile() {
+      const nameVal = document.getElementById("nameInput").value.trim();
+      const congVal = document.getElementById("congInput").value.trim();
+      if (!nameVal) return;
+      profile = { name: nameVal, cong: congVal };
+      localStorage.setItem("m_profile", JSON.stringify(profile));
+      document.getElementById("nameInput").value = "";
+      document.getElementById("congInput").value = "";
+      syncProfileUI();
+      renderHome();
+      showToast(t("profileSavedToast"));
+    }
+
+    function editProfile() {
+      document.getElementById("nameInput").value = profile.name || "";
+      document.getElementById("congInput").value = profile.cong || "";
+      document.getElementById("profileForm").style.display = "flex";
+      document.getElementById("profileActions").style.display = "none";
+      document.getElementById("nameInput").focus();
+    }
+
+    function switchHymnalMode(mode) {
+      hymnalMode = mode;
+      currentPage = 1;
+      const isLit = mode === "liturgies";
+      document.getElementById("subLitBtn").className = isLit ? "active-sub" : "sec";
+      document.getElementById("subHymBtn").className = !isLit ? "active-sub" : "sec";
+      document.getElementById("modePanel").className = `mode-panel ${isLit ? "liturgy-panel" : "hymnal-panel"}`;
+      document.getElementById("liturgyNavGroup").style.display = isLit ? "flex" : "none";
+      applyTranslations();
+      if (isLit) {
+        renderSinglePage("liturgias.pdf", 1);
+      } else {
+        renderSinglePage(HYMNAL_CONFIG.vol1, 1 + HYMNAL_CONFIG.vol1Offset);
+      }
+    }
+
+    async function getPdfDocument(file) {
+      if (pdfCache[file]) return pdfCache[file];
+      const doc = await pdfjsLib.getDocument({ url: file, disableAutoFetch: true, disableStream: false }).promise;
+      pdfCache[file] = doc;
+      return doc;
+    }
+
+    async function resolveHymnalPage(hymnNumber) {
+      const doc1 = await getPdfDocument(HYMNAL_CONFIG.vol1);
+      const target1 = hymnNumber + HYMNAL_CONFIG.vol1Offset;
+      if (target1 <= doc1.numPages) {
+        return { file: HYMNAL_CONFIG.vol1, page: target1 };
+      }
+      const doc2 = await getPdfDocument(HYMNAL_CONFIG.vol2);
+      const relative = hymnNumber - HYMNAL_CONFIG.vol2StartHymn + 1;
+      return { file: HYMNAL_CONFIG.vol2, page: Math.max(1, relative + HYMNAL_CONFIG.vol2Offset) };
+    }
+
+    async function renderSinglePage(file, pageNumber) {
+      const statusEl = document.getElementById("pdfStatus");
+      const canvas = document.getElementById("pdfCanvas");
+      statusEl.textContent = t("loadingPdf");
+      statusEl.style.display = "block";
+
+      try {
+        if (!window.pdfjsLib) throw new Error("no pdfjs");
+        const doc = await getPdfDocument(file);
+        const clamped = Math.min(Math.max(1, pageNumber), doc.numPages);
+        currentPage = clamped;
+        totalPagesShown = doc.numPages;
+        const page = await doc.getPage(clamped);
+        const viewport = page.getViewport({ scale: 1.2 });
+        const ctx = canvas.getContext("2d");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        canvas.style.display = "block";
+        statusEl.style.display = "none";
+        updatePageInfo(doc.numPages);
+      } catch {
+        canvas.style.display = "none";
+        statusEl.textContent = t("pdfError");
+        statusEl.style.display = "block";
+      }
+    }
+
+    async function searchHymnalNumber() {
+      const raw = parseInt(document.getElementById("hymnSearchInput").value, 10);
+      if (!raw || raw < 1) return;
+      if (hymnalMode === "liturgies") {
+        renderSinglePage("liturgias.pdf", raw);
+      } else {
+        const resolved = await resolveHymnalPage(raw);
+        renderSinglePage(resolved.file, resolved.page);
+      }
+    }
+
+    function changePage(delta) {
+      if (hymnalMode !== "liturgies") return;
+      renderSinglePage("liturgias.pdf", currentPage + delta);
+    }
+
+    function updatePageInfo(total) {
+      const el = document.getElementById("pageInfo");
+      if (!total) { el.textContent = ""; return; }
+      el.textContent = t("pageOf").replace("{p}", currentPage).replace("{t}", total);
     }
 
     function fillTestaments() {
       const sel = document.getElementById("testamentSel");
       const prev = sel.value || "old";
-      sel.innerHTML = `
-        <option value="old">${t("oldTestament")}</option>
-        <option value="new">${t("newTestament")}</option>
-      `;
+      sel.innerHTML = `<option value="old">${t("oldTestament")}</option><option value="new">${t("newTestament")}</option>`;
       sel.value = prev;
     }
 
@@ -692,39 +712,31 @@
       document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + id).classList.add("active");
       document.getElementById("n-" + id).classList.add("active");
+      if (id === "hymnal" && !document.getElementById("pdfCanvas").width) {
+        switchHymnalMode(hymnalMode);
+      }
     }
 
     function setLang(nextLang) {
       lang = nextLang === "en" ? "en" : "es";
       localStorage.setItem("m_lang", lang);
       applyTranslations();
+      syncProfileUI();
       renderHome();
       fillBooks();
-    }
-
-    function toggleLang() {
-      setLang(lang === "es" ? "en" : "es");
-    }
-
-    function saveName() {
-      localStorage.setItem("m_name", document.getElementById("nameInput").value.trim());
-      renderHome();
     }
 
     function renderHome() {
       const now = new Date();
       const h = now.getHours();
-      const name = localStorage.getItem("m_name") || "";
       const greetWord = h < 12 ? t("greetMorning") : h < 18 ? t("greetAfternoon") : t("greetEvening");
-      document.getElementById("greet").textContent = name ? `${greetWord}, ${name}` : `${greetWord} / ${t("welcome")}`;
+      document.getElementById("greet").textContent = profile.name ? `${greetWord}, ${profile.name}` : `${greetWord} · ${t("welcome")}`;
       document.getElementById("todayDate").textContent = now.toLocaleDateString(
         lang === "es" ? "es-NI" : "en-US",
         { weekday: "long", year: "numeric", month: "long", day: "numeric" }
       );
-
       const m = now.getMonth() + 1;
       document.getElementById("seasonTag").textContent = m === 12 ? t("seasonAdvent") : t("seasonOrdinary");
-
       const d = DAILY[now.getDate() % DAILY.length];
       const ref = lang === "es" ? d.refEs : d.refEn;
       document.getElementById("votdQuote").textContent = `"${d[lang]}"`;
@@ -734,71 +746,8 @@
     }
 
     function copyVotd() {
-      const txt = `${document.getElementById("votdQuote").textContent} — ${document.getElementById("votdRef").textContent}`;
-      navigator.clipboard?.writeText(txt);
+      navigator.clipboard?.writeText(`${document.getElementById("votdQuote").textContent} — ${document.getElementById("votdRef").textContent}`);
       showToast(t("copiedToast"));
-    }
-
-    function selectDoc(file, key) {
-      currentDoc = { file, key };
-      pdfDoc = null;
-      currentPage = 1;
-      document.getElementById("pdfCanvas").style.display = "none";
-      document.getElementById("loadPdfBtn").style.display = "inline-block";
-      document.getElementById("pdfStatus").textContent = t("pdfReadyHint");
-      applyTranslations();
-    }
-
-    async function renderCurrentPdf() {
-      const statusEl = document.getElementById("pdfStatus");
-      const canvas = document.getElementById("pdfCanvas");
-      statusEl.textContent = t("loadingPdf");
-      statusEl.style.display = "block";
-
-      try {
-        if (!pdfDoc) {
-          if (!window.pdfjsLib) throw new Error("no pdfjs");
-          pdfDoc = await pdfjsLib.getDocument(currentDoc.file).promise;
-        }
-        const pageNum = Math.min(Math.max(1, currentPage), pdfDoc.numPages);
-        currentPage = pageNum;
-        const page = await pdfDoc.getPage(pageNum);
-        const viewport = page.getViewport({ scale: 1.25 });
-        const ctx = canvas.getContext("2d");
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        await page.render({ canvasContext: ctx, viewport }).promise;
-        canvas.style.display = "block";
-        document.getElementById("loadPdfBtn").style.display = "none";
-        statusEl.style.display = "none";
-        updatePageInfo();
-      } catch {
-        canvas.style.display = "none";
-        statusEl.textContent = t("pdfError");
-        statusEl.style.display = "block";
-      }
-    }
-
-    function updatePageInfo() {
-      const el = document.getElementById("pageInfo");
-      if (!pdfDoc) {
-        el.textContent = "";
-        return;
-      }
-      el.textContent = t("pageOf").replace("{p}", currentPage).replace("{t}", pdfDoc.numPages);
-    }
-
-    function changePage(delta) {
-      if (!pdfDoc) return;
-      currentPage = Math.min(Math.max(1, currentPage + delta), pdfDoc.numPages);
-      renderCurrentPdf();
-    }
-
-    function jumpToHymnNumber() {
-      const n = parseInt(document.getElementById("hymnNumberInput").value, 10);
-      if (!n || n < 1) return;
-      currentPage = n;
-      renderCurrentPdf();
     }
 
     function fillBooks() {
@@ -807,8 +756,7 @@
       sel.innerHTML = "";
       BOOKS[test].forEach((b, i) => {
         const op = document.createElement("option");
-        op.value = i;
-        op.textContent = b[lang];
+        op.value = i; op.textContent = b[lang];
         sel.appendChild(op);
       });
       loadBook();
@@ -821,12 +769,7 @@
       const folder = lang === "es"
         ? (test === "old" ? "es/antiguo-testamento" : "es/nuevo-testamento")
         : (test === "old" ? "en/old-testament" : "en/new-testament");
-
-      const candidates = [
-        `${folder}/${encodeURIComponent(bName)}.json`,
-        `${folder}/${bName}.json`
-      ];
-
+      const candidates = [`${folder}/${encodeURIComponent(bName)}.json`, `${folder}/${bName}.json`];
       document.getElementById("versesBox").textContent = t("loadingBook");
 
       for (const path of candidates) {
@@ -834,23 +777,19 @@
           const res = await fetch(path);
           if (!res.ok) continue;
           const json = await res.json();
-          const chapters = Array.isArray(json.chapters)
-            ? json.chapters
-            : (Array.isArray(json) ? json : []);
+          const chapters = Array.isArray(json.chapters) ? json.chapters : (Array.isArray(json) ? json : []);
           bookData = { name: json.book || bName, chapters };
           const cSel = document.getElementById("chapSel");
           cSel.innerHTML = "";
           bookData.chapters.forEach((c, ci) => {
             const op = document.createElement("option");
-            op.value = ci;
-            op.textContent = t("chapterPrefix") + (c.chapter || ci + 1);
+            op.value = ci; op.textContent = t("chapterPrefix") + (c.chapter || ci + 1);
             cSel.appendChild(op);
           });
           showChap();
           return;
         } catch {}
       }
-
       bookData = null;
       document.getElementById("chapSel").innerHTML = "";
       document.getElementById("chapTitle").textContent = bName;
@@ -865,7 +804,6 @@
       document.getElementById("chapTitle").textContent = `${bookData.name} ${ch.chapter || ci + 1}`;
       const box = document.getElementById("versesBox");
       box.innerHTML = "";
-
       verses.forEach((v, vi) => {
         const vNum = v.verse || vi + 1;
         const vText = typeof v === "string" ? v : (v.text || "");
@@ -880,19 +818,14 @@
 
     function toggleFav(ref, text) {
       const i = favs.findIndex(f => f.ref === ref);
-      if (i >= 0) favs.splice(i, 1);
-      else favs.push({ ref, text });
+      if (i >= 0) favs.splice(i, 1); else favs.push({ ref, text });
       localStorage.setItem("m_favs", JSON.stringify(favs));
-      showChap();
-      renderFavs();
+      showChap(); renderFavs();
     }
 
     function renderFavs() {
       const box = document.getElementById("favList");
-      if (!favs.length) {
-        box.textContent = t("noFavorites");
-        return;
-      }
+      if (!favs.length) { box.textContent = t("noFavorites"); return; }
       box.innerHTML = "";
       favs.forEach(f => {
         const d = document.createElement("div");
@@ -909,25 +842,18 @@
       renderFavs();
     }
 
-    function toggleDark() {
-      const d = document.body.classList.toggle("dark");
-      localStorage.setItem("m_dark", d);
-    }
-
-    function setDim(v) {
-      document.getElementById("dim").style.opacity = ((100 - v) / 100 * 0.7).toFixed(2);
-    }
-
+    function toggleDark() { localStorage.setItem("m_dark", document.body.classList.toggle("dark")); }
+    function setDim(v) { document.getElementById("dim").style.opacity = ((100 - v) / 100 * 0.7).toFixed(2); }
     function zoomText(d) {
       scale = d === 0 ? 1 : Math.min(1.5, Math.max(0.8, +(scale + d).toFixed(2)));
       localStorage.setItem("m_scale", scale);
       document.documentElement.style.setProperty("--scale", scale);
     }
-
     function openAmbient() { document.getElementById("ambient").classList.add("show"); }
     function closeAmbient() { document.getElementById("ambient").classList.remove("show"); }
 
     applyTranslations();
+    syncProfileUI();
     renderHome();
     fillBooks();
   </script>
