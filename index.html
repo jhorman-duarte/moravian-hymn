@@ -187,9 +187,25 @@
     .pdf-stage {
       margin-top: 12px; border: 1px solid var(--border); border-radius: 12px;
       background: var(--surface-soft); padding: 12px; min-height: 320px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
     }
-    #pdfCanvas { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 14px rgba(42,32,31,0.14); background: #fff; }
+    .pdf-pages {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      width: 100%;
+      justify-items: center;
+    }
+    @media (min-width: 780px) {
+      .pdf-pages.spread {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+      }
+    }
+    .pdf-pages canvas {
+      max-width: 100%; height: auto; border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(42,32,31,0.14); background: #fff;
+    }
     .pdf-status { color: var(--muted); font-size: 0.9rem; text-align: center; }
 
     .verse { padding: 9px 4px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; }
@@ -299,6 +315,7 @@
         <div class="row">
           <button id="subLitBtn" class="active-sub" onclick="switchHymnalMode('liturgies')" data-i18n="liturgiesBtn">Liturgias</button>
           <button id="subHymBtn" class="sec" onclick="switchHymnalMode('hymnals')" data-i18n="hymnalBtn">Himnario</button>
+          <button id="spreadToggleBtn" class="sec" onclick="toggleSpreadView()" style="display:none;" data-i18n="twoPagesBtn">2 páginas</button>
         </div>
 
         <div id="modePanel" class="mode-panel liturgy-panel">
@@ -313,10 +330,11 @@
         </div>
 
         <p id="pdfTitle" style="margin-top:12px; font-weight:700; color:var(--primary);">Liturgias</p>
+        <p id="hymnSharedNote" class="pdf-status"></p>
 
         <div class="pdf-stage">
           <p id="pdfStatus" class="pdf-status"></p>
-          <canvas id="pdfCanvas" style="display:none;"></canvas>
+          <div id="pdfPages" class="pdf-pages"></div>
         </div>
       </div>
     </section>
@@ -379,7 +397,7 @@
         </div>
         <div class="setting-item">
           <span data-i18n="versionLabel">Versión</span>
-          <strong>v2.9</strong>
+          <strong>v3.0</strong>
         </div>
       </div>
     </section>
@@ -437,10 +455,12 @@
         copyPassage: "Copiar pasaje",
         navHome: "Inicio", navHymnal: "Himnario", navBible: "Biblia", navSettings: "Ajustes",
         shareBtn: "Compartir", aboutBtn: "Acerca de", privacyBtn: "Privacidad",
-        liturgiesBtn: "Liturgias", hymnalBtn: "Himnario",
-        liturgyPagePlaceholder: "Escribe el número de página...", hymnalNumberPlaceholder: "Escribe el número de himno...",
+        liturgiesBtn: "Liturgias", hymnalBtn: "Himnario", twoPagesBtn: "2 páginas", onePageBtn: "1 página",
+        liturgyPagePlaceholder: "Escribe el número de página...", hymnNumberPlaceholder: "Escribe el número de himno...",
         searchBtn: "Buscar", prevPageBtn: "Anterior", nextPageBtn: "Siguiente",
-        loadingPdf: "Mostrando página...", pdfError: "No se pudo mostrar esta página.",
+        loadingPdf: "Buscando himno...", pdfError: "No se pudo mostrar este himno.",
+        sharedHymnsPrefix: "Himnos en esta hoja: ",
+        continuedNote: "Continúa en la página siguiente.",
         bibleHeading: "Biblia", oldTestament: "Antiguo Testamento", newTestament: "Nuevo Testamento",
         favoritesBtn: "★ Favoritos", favoritesHeading: "Favoritos", chapterPrefix: "Capítulo ",
         loadingBook: "Cargando pasaje...", fileNotFound: "No se encontró el archivo de este libro: ", noFavorites: "Sin favoritos guardados.",
@@ -465,10 +485,12 @@
         copyPassage: "Copy passage",
         navHome: "Home", navHymnal: "Hymnal", navBible: "Bible", navSettings: "Settings",
         shareBtn: "Share", aboutBtn: "About", privacyBtn: "Privacy",
-        liturgiesBtn: "Liturgies", hymnalBtn: "Hymnal",
-        liturgyPagePlaceholder: "Enter page number...", hymnalNumberPlaceholder: "Enter hymn number...",
+        liturgiesBtn: "Liturgies", hymnalBtn: "Hymnal", twoPagesBtn: "2 pages", onePageBtn: "1 page",
+        liturgyPagePlaceholder: "Enter page number...", hymnNumberPlaceholder: "Enter hymn number...",
         searchBtn: "Search", prevPageBtn: "Previous", nextPageBtn: "Next",
-        loadingPdf: "Showing page...", pdfError: "Could not display this page.",
+        loadingPdf: "Finding hymn...", pdfError: "Could not display this hymn.",
+        sharedHymnsPrefix: "Hymns on this page: ",
+        continuedNote: "Continues on the next page.",
         bibleHeading: "Bible", oldTestament: "Old Testament", newTestament: "New Testament",
         favoritesBtn: "★ Favorites", favoritesHeading: "Favorites", chapterPrefix: "Chapter ",
         loadingBook: "Loading passage...", fileNotFound: "Book file not found: ", noFavorites: "No saved favorites.",
@@ -522,14 +544,30 @@
       { refEs: "Isaías 41:10", refEn: "Isaiah 41:10", es: "No temas, porque yo estoy contigo.", en: "Fear thou not; for I am with thee." }
     ];
 
-    const HYMNAL_CONFIG = { vol1: "himnario-1.pdf", vol1Offset: 0, vol2: "himnario-2.pdf", vol2StartHymn: 1, vol2Offset: 0 };
+    const HYMNAL_CONFIG = {
+      // Agrega aquí todos los PDFs de himnarios que tengas en el repositorio
+      volumes: ["himnario-1.pdf", "himnario-2.pdf"],
+      // Ejemplos de entrada:
+      // - pages: [10, 11] si el himno ocupa dos páginas seguidas
+      // - shared: [17, 18] si dos himnos comparten la misma hoja
+      // - cont: true si continúa en la página siguiente
+      index: {
+        10: { file: "himnario-1.pdf", pages: [10, 11], cont: true },
+        17: { file: "himnario-1.pdf", pages: [17], shared: [17, 18] },
+        18: { file: "himnario-1.pdf", pages: [17], shared: [17, 18] },
+        19: { file: "himnario-1.pdf", pages: [18] }
+      }
+    };
 
     let lang = localStorage.getItem("m_lang") || "es";
     let scale = parseFloat(localStorage.getItem("m_scale") || "1");
     let favs = JSON.parse(localStorage.getItem("m_favs") || "[]");
     let hymnalMode = "liturgies";
+    let showTwoPages = true;
     let pdfCache = {};
+    let textPageMap = {};
     let currentPage = 1;
+    let currentFile = "liturgias.pdf";
     let bookData = null;
 
     if (window.pdfjsLib) {
@@ -547,8 +585,10 @@
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
       const input = document.getElementById("hymnSearchInput");
-      input.placeholder = hymnalMode === "liturgies" ? t("liturgyPagePlaceholder") : t("hymnalNumberPlaceholder");
+      input.placeholder = hymnalMode === "liturgies" ? t("liturgyPagePlaceholder") : t("hymnNumberPlaceholder");
       document.getElementById("pdfTitle").textContent = hymnalMode === "liturgies" ? t("liturgiesBtn") : t("hymnalBtn");
+      const spreadBtn = document.getElementById("spreadToggleBtn");
+      spreadBtn.textContent = showTwoPages ? t("onePageBtn") : t("twoPagesBtn");
       fillTestaments();
       renderFavs();
     }
@@ -568,19 +608,30 @@
       document.getElementById("tab-" + id).classList.add("active");
       const navBtn = document.getElementById("n-" + id);
       if (navBtn) navBtn.classList.add("active");
-      if (id === "hymnal" && !document.getElementById("pdfCanvas").width) switchHymnalMode(hymnalMode);
+      if (id === "hymnal" && !document.getElementById("pdfPages").children.length) switchHymnalMode(hymnalMode);
     }
 
     function switchHymnalMode(mode) {
       hymnalMode = mode;
       currentPage = 1;
       const isLit = mode === "liturgies";
+      currentFile = isLit ? "liturgias.pdf" : HYMNAL_CONFIG.volumes[0];
       document.getElementById("subLitBtn").className = isLit ? "active-sub" : "sec";
       document.getElementById("subHymBtn").className = !isLit ? "active-sub" : "sec";
-      document.getElementById("modePanel").className = `mode-panel ${isLit ? "liturgy-panel" : "hymnal-panel"}`;
       document.getElementById("liturgyNavGroup").style.display = isLit ? "flex" : "none";
+      document.getElementById("spreadToggleBtn").style.display = isLit ? "none" : "inline-block";
+      document.getElementById("modePanel").className = `mode-panel ${isLit ? "liturgy-panel" : "hymnal-panel"}`;
+      document.getElementById("hymnSharedNote").textContent = "";
       applyTranslations();
-      renderSinglePage(isLit ? "liturgias.pdf" : HYMNAL_CONFIG.vol1, 1);
+      renderPages(currentFile, isLit ? [1] : (showTwoPages ? [1, 2] : [1]));
+    }
+
+    function toggleSpreadView() {
+      showTwoPages = !showTwoPages;
+      applyTranslations();
+      if (hymnalMode === "hymnals") {
+        renderPages(currentFile, showTwoPages ? [currentPage, currentPage + 1] : [currentPage]);
+      }
     }
 
     async function getPdfDocument(file) {
@@ -590,35 +641,70 @@
       return doc;
     }
 
-    async function resolveHymnalPage(hymnNumber) {
-      const doc1 = await getPdfDocument(HYMNAL_CONFIG.vol1);
-      const target1 = hymnNumber + HYMNAL_CONFIG.vol1Offset;
-      if (target1 <= doc1.numPages) return { file: HYMNAL_CONFIG.vol1, page: target1 };
-      const doc2 = await getPdfDocument(HYMNAL_CONFIG.vol2);
-      const relative = hymnNumber - HYMNAL_CONFIG.vol2StartHymn + 1;
-      return { file: HYMNAL_CONFIG.vol2, page: Math.max(1, relative + HYMNAL_CONFIG.vol2Offset) };
+    async function findHymnInVolumes(hymnNumber) {
+      const regex = new RegExp(`\\b${hymnNumber}\\b`);
+      for (const file of HYMNAL_CONFIG.volumes) {
+        const key = `${file}:${hymnNumber}`;
+        if (textPageMap[key]) return { file, page: textPageMap[key] };
+        try {
+          const doc = await getPdfDocument(file);
+          for (let p = 1; p <= doc.numPages; p++) {
+            const page = await doc.getPage(p);
+            const content = await page.getTextContent();
+            const text = content.items.map(it => it.str).join(" ");
+            if (regex.test(text)) {
+              textPageMap[key] = p;
+              return { file, page: p };
+            }
+          }
+        } catch {}
+      }
+      return null;
     }
 
-    async function renderSinglePage(file, pageNumber) {
+    async function resolveHymnLocation(hymnNumber) {
+      const mapped = HYMNAL_CONFIG.index[hymnNumber];
+      if (mapped) {
+        const basePages = Array.isArray(mapped.pages) && mapped.pages.length ? mapped.pages : [mapped.page || 1];
+        const pages = mapped.cont && basePages.length === 1 ? [basePages[0], basePages[0] + 1] : basePages;
+        return { file: mapped.file || HYMNAL_CONFIG.volumes[0], pages, shared: mapped.shared || null, cont: !!mapped.cont };
+      }
+
+      const found = await findHymnInVolumes(hymnNumber);
+      if (found) {
+        return { file: found.file, pages: showTwoPages ? [found.page, found.page + 1] : [found.page], shared: null, cont: false };
+      }
+
+      const firstFile = HYMNAL_CONFIG.volumes[0];
+      return { file: firstFile, pages: showTwoPages ? [hymnNumber, hymnNumber + 1] : [hymnNumber], shared: null, cont: false };
+    }
+
+    async function renderPages(file, pageNumbers) {
       const statusEl = document.getElementById("pdfStatus");
-      const canvas = document.getElementById("pdfCanvas");
+      const container = document.getElementById("pdfPages");
       statusEl.textContent = t("loadingPdf");
       statusEl.style.display = "block";
+      container.innerHTML = "";
+      container.classList.toggle("spread", pageNumbers.length > 1);
       try {
         if (!window.pdfjsLib) throw new Error("no pdfjs");
         const doc = await getPdfDocument(file);
-        const clamped = Math.min(Math.max(1, pageNumber), doc.numPages);
-        currentPage = clamped;
-        const page = await doc.getPage(clamped);
-        const viewport = page.getViewport({ scale: 1.2 });
-        const ctx = canvas.getContext("2d");
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        await page.render({ canvasContext: ctx, viewport }).promise;
-        canvas.style.display = "block";
+        currentFile = file;
+        currentPage = Math.min(Math.max(1, pageNumbers[0] || 1), doc.numPages);
+        const uniquePages = [...new Set(pageNumbers.map(n => Math.min(Math.max(1, n), doc.numPages)))];
+        for (const pNum of uniquePages) {
+          const page = await doc.getPage(pNum);
+          const viewport = page.getViewport({ scale: 1.15 });
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          container.appendChild(canvas);
+        }
         statusEl.style.display = "none";
       } catch {
-        canvas.style.display = "none";
+        container.innerHTML = "";
         statusEl.textContent = t("pdfError");
         statusEl.style.display = "block";
       }
@@ -627,15 +713,22 @@
     async function searchHymnalNumber() {
       const raw = parseInt(document.getElementById("hymnSearchInput").value, 10);
       if (!raw || raw < 1) return;
-      if (hymnalMode === "liturgies") renderSinglePage("liturgias.pdf", raw);
-      else {
-        const resolved = await resolveHymnalPage(raw);
-        renderSinglePage(resolved.file, resolved.page);
+      const noteEl = document.getElementById("hymnSharedNote");
+      if (hymnalMode === "liturgies") {
+        noteEl.textContent = "";
+        renderPages("liturgias.pdf", [raw]);
+      } else {
+        const resolved = await resolveHymnLocation(raw);
+        const notes = [];
+        if (resolved.shared && resolved.shared.length > 1) notes.push(t("sharedHymnsPrefix") + resolved.shared.join(", "));
+        if (resolved.cont || resolved.pages.length > 1) notes.push(t("continuedNote"));
+        noteEl.textContent = notes.join(" · ");
+        renderPages(resolved.file, resolved.pages);
       }
     }
 
     function changePage(delta) {
-      if (hymnalMode === "liturgies") renderSinglePage("liturgias.pdf", currentPage + delta);
+      if (hymnalMode === "liturgies") renderPages("liturgias.pdf", [currentPage + delta]);
     }
 
     function fillTestaments() {
